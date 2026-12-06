@@ -107,26 +107,8 @@ a:focus {
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 36px 20px;
-  min-height: 175px;
-}
-
-.site-logo {
-  position: absolute;
-  left: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.site-logo a {
-  display: inline-block;
-  line-height: 0;
-}
-
-.site-logo svg,
-.site-logo img {
-  width: 140px;
-  height: 140px;
+  padding: 28px 20px;
+  min-height: 130px;
 }
 
 .site-branding {
@@ -683,6 +665,114 @@ a:focus {
   text-decoration: underline;
 }
 
+/* Post Detail Page Styles */
+.post-detail-box {
+  border: 2px solid var(--border-gold);
+  background: #ffffff;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.post-detail-title {
+  color: #ab183d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.post-meta-row {
+  text-align: center;
+  color: #006b00;
+  font-weight: 700;
+  margin-bottom: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.post-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+}
+
+.post-summary-table th,
+.post-summary-table td {
+  border: 1px solid #555555;
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+.post-summary-table th {
+  background-color: #ab183d;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  text-align: center;
+}
+
+.post-summary-table .subhead-green {
+  color: #006b00;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.post-summary-table .subhead-pink {
+  color: #b0006d;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.post-summary-table ul {
+  margin: 6px 0 6px 20px;
+  padding: 0;
+}
+
+.post-summary-table ul li {
+  margin-bottom: 6px;
+}
+
+.post-link-cell {
+  text-align: center;
+  font-weight: 700;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.post-action-btn {
+  display: inline-block;
+  background-color: #0000ee;
+  color: #ffffff;
+  padding: 6px 14px;
+  text-decoration: none;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.post-action-btn:hover {
+  background-color: #ab183d;
+  color: #ffffff;
+}
+
+.notice-box {
+  background-color: #fff8e7;
+  border: 1px solid var(--border-gold);
+  padding: 12px 14px;
+  margin-top: 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14.5px;
+  text-align: center;
+}
+
 /* =========================================================
    FOOTER
    ========================================================= */
@@ -768,18 +858,6 @@ a:focus {
     flex-direction: column;
     padding: 18px 15px;
     min-height: auto;
-  }
-
-  .site-logo {
-    position: static;
-    transform: none;
-    margin-bottom: 10px;
-  }
-
-  .site-logo svg,
-  .site-logo img {
-    width: 110px;
-    height: 110px;
   }
 
   .main-title {
@@ -917,6 +995,25 @@ a:focus {
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .post-detail-box {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .post-detail-title {
+    font-size: 19px;
+  }
+
+  .post-summary-table th {
+    font-size: 15px;
+    padding: 8px 6px;
+  }
+
+  .post-summary-table td {
+    padding: 8px 6px;
+    font-size: 13.5px;
   }
 }
 
