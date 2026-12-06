@@ -1,0 +1,927 @@
+/* =========================================================
+   Sarkari Result 2026 - Pure HTML & CSS Stylesheet
+   ========================================================= */
+
+:root {
+  --brand-red: #ab183d;
+  --brand-red-dark: #88122f;
+  --border-gold: #faaf47;
+  --nav-bg: #000000;
+  --link-blue: #0000ee;
+  --link-visited: #551a8b;
+  --link-hover: #ff0000;
+  --heading-blue: #000dff;
+  --headline-red: #eb0505;
+  --footer-bg: #0f172a;
+  --text-dark: #212121;
+  --bg-page: #fefefe;
+  --container-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #0c1cae;
+  transition: color 0.15s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--brand-red);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #000;
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 9999;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header {
+  background-color: var(--brand-red);
+  max-width: var(--container-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.inside-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 36px 20px;
+  min-height: 175px;
+}
+
+.site-logo {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.site-logo a {
+  display: inline-block;
+  line-height: 0;
+}
+
+.site-logo svg,
+.site-logo img {
+  width: 140px;
+  height: 140px;
+}
+
+.site-branding {
+  text-align: center;
+}
+
+.main-title {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.main-title a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.main-title a:hover {
+  color: #ffffff;
+}
+
+.site-description {
+  margin: 4px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   NAVIGATION (Pure CSS Dropdown + Mobile Checkbox Toggle)
+   ========================================================= */
+.main-navigation {
+  background-color: var(--nav-bg);
+  max-width: var(--container-width);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+.nav-toggle-checkbox {
+  display: none;
+}
+
+.menu-toggle-label {
+  display: none;
+  width: 100%;
+  background: var(--nav-bg);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 18px;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  user-select: none;
+}
+
+.menu-toggle-label::before {
+  content: "☰ ";
+  margin-right: 6px;
+}
+
+.inside-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-nav {
+  width: 100%;
+}
+
+.main-nav > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.main-nav > ul > li {
+  position: relative;
+  border-right: 1px solid #ffffff;
+}
+
+.main-nav > ul > li:last-child {
+  border-right: none;
+}
+
+.main-nav ul li a {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 0 18px;
+  line-height: 50px;
+  white-space: nowrap;
+}
+
+.main-nav > ul > li:hover > a,
+.main-nav > ul > li:focus-within > a,
+.main-nav > ul > li > a.active {
+  background-color: rgba(250, 250, 250, 0.96);
+  color: #000000;
+}
+
+/* Submenu */
+.main-nav ul ul.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 210px;
+  background-color: #919191;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.main-nav ul li.has-children:hover > ul.sub-menu,
+.main-nav ul li.has-children:focus-within > ul.sub-menu {
+  display: block;
+}
+
+.main-nav ul ul.sub-menu li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.main-nav ul ul.sub-menu li:last-child {
+  border-bottom: none;
+}
+
+.main-nav ul ul.sub-menu li a {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 12px 16px;
+  color: #ffffff;
+}
+
+.main-nav ul ul.sub-menu li a:hover {
+  background-color: #610000;
+  color: #ffffff;
+}
+
+.dropdown-arrow {
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+/* =========================================================
+   MAIN CONTENT AREA
+   ========================================================= */
+.site-content {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  padding: 15px;
+}
+
+/* Hero Heading & Intro */
+.hero-section {
+  padding-top: 10px;
+  text-align: center;
+}
+
+.hero-section h1 {
+  color: var(--heading-blue);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 10px 0 8px;
+  line-height: 1.3;
+}
+
+.hero-section h1 a {
+  color: var(--heading-blue);
+  text-decoration: underline;
+}
+
+.hero-section h1 a:hover {
+  color: var(--link-hover);
+}
+
+.intro-tagline {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  color: var(--headline-red);
+  margin: 10px 10px 14px;
+  font-weight: 700;
+}
+
+.intro-social-links {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  color: var(--headline-red);
+  margin: 0 10px 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.intro-social-links a {
+  color: var(--link-blue);
+  text-decoration: underline;
+}
+
+.intro-social-links a:hover {
+  color: var(--link-hover);
+}
+
+/* =========================================================
+   PURE CSS ALTERNATING MARQUEE TICKER
+   ========================================================= */
+.marquee-section {
+  margin: 8px 4px 14px;
+  padding: 5px 0;
+}
+
+.marquee-row {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.marquee-row:last-child {
+  margin-bottom: 0;
+}
+
+.marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 700;
+  animation: sarkari-marquee 14s ease-in-out infinite alternate;
+}
+
+.marquee-row.marquee-slow .marquee-track {
+  animation-duration: 17s;
+  animation-direction: alternate-reverse;
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track a {
+  color: var(--link-blue);
+  text-decoration: underline;
+}
+
+.marquee-track a:hover {
+  color: var(--link-hover);
+}
+
+@keyframes sarkari-marquee {
+  0% {
+    transform: translateX(-8%);
+  }
+  100% {
+    transform: translateX(8%);
+  }
+}
+
+/* =========================================================
+   8-BOX COLORFUL QUICK JOB GRID
+   ========================================================= */
+.job-grid-wrap {
+  padding: 2px 10px 10px;
+}
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin: 8px 0;
+}
+
+.job-box a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  padding: 6px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  border: 2px solid #ffffff;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.job-box a:hover {
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+.bg-olive { background-color: #8d9200; }
+.bg-royal { background-color: #1a2fc8; }
+.bg-orange { background-color: #ff6a00; }
+.bg-crimson { background-color: #a80000; }
+.bg-redorange { background-color: #ff3300; }
+.bg-green { background-color: #006b00; }
+.bg-magenta { background-color: #ef35bf; }
+.bg-sky { background-color: #1e7fe8; }
+
+/* =========================================================
+   CATEGORY BOXES GRID (Result, Admit Card, Latest Job, etc.)
+   ========================================================= */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 14px 0 22px;
+  align-items: stretch;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border-gold);
+  background-color: #ffffff;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+.category-card-header {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 10px;
+  margin: 0 0 12px;
+}
+
+.category-card-header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.category-card-header a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.sarkari-quick-list {
+  list-style-type: disc;
+  margin: 0 12px 10px 28px;
+  padding: 0;
+  flex: 1;
+}
+
+.sarkari-quick-list li {
+  margin-bottom: 18px;
+  line-height: 1.25;
+  font-size: 15.5px;
+}
+
+.sarkari-quick-list li:last-child {
+  margin-bottom: 10px;
+}
+
+.sarkari-quick-list li a {
+  color: var(--link-blue);
+  text-decoration: underline;
+}
+
+.sarkari-quick-list li a:visited {
+  color: var(--link-visited);
+}
+
+.sarkari-quick-list li a:hover {
+  color: var(--link-hover);
+}
+
+.card-footer-btn {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 10px 10px;
+}
+
+.view-more-btn {
+  display: inline-block;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0000a0;
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 2px;
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.view-more-btn:hover,
+.view-more-btn:focus {
+  background-color: var(--text-dark);
+  color: #ffffff;
+}
+
+/* =========================================================
+   INFO & FAQ SECTION BOX
+   ========================================================= */
+.info-container {
+  border: 2px solid var(--border-gold);
+  background-color: #ffffff;
+  padding: 6px;
+  margin: 18px auto 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--text-dark);
+}
+
+.info-heading {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: "Noto Sans", Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+  padding: 8px 12px;
+  margin: 14px -6px 12px;
+}
+
+.info-heading:first-child {
+  margin-top: -6px;
+}
+
+.info-heading a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.info-container p {
+  text-align: center;
+  margin: 0 12px 14px;
+}
+
+.info-container p.text-left {
+  text-align: left;
+}
+
+.info-container a {
+  color: var(--link-blue);
+  text-decoration: underline;
+}
+
+.info-container a:hover {
+  color: var(--link-hover);
+}
+
+.info-list {
+  max-width: 480px;
+  margin: 0 auto 16px;
+  padding-left: 28px;
+  list-style-type: disc;
+  text-align: left;
+}
+
+.info-list li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.faq-item {
+  margin: 0 12px 14px;
+  text-align: left;
+}
+
+.faq-item h3 {
+  color: var(--heading-blue);
+  font-size: 17.5px;
+  font-weight: 700;
+  margin: 12px 0 4px;
+}
+
+.faq-item p {
+  text-align: left;
+  margin: 0 0 8px;
+}
+
+/* =========================================================
+   DEDICATED SUBPAGE STYLES
+   ========================================================= */
+.page-banner {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  margin: 10px 0 18px;
+}
+
+.page-banner h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-banner p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #ffe4ea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.full-list-box {
+  border: 2px solid var(--border-gold);
+  background: #ffffff;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.full-list-box h2 {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 12px;
+  margin: -16px -20px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+}
+
+.breadcrumb {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 4px 0 10px;
+  color: #555;
+}
+
+.breadcrumb a {
+  color: var(--link-blue);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer-note {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 12px 15px 18px;
+  background-color: var(--bg-page);
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.site-footer-dark {
+  background-color: var(--footer-bg);
+  color: #ffffff;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 30px 24px 18px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.footer-col h4 {
+  display: inline-block;
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #e48f34;
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-col ul li a {
+  color: #e2e8f0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-col ul li a:hover {
+  color: #fa8787;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 14px;
+  text-align: center;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 1024px) {
+  .inside-header {
+    flex-direction: column;
+    padding: 18px 15px;
+    min-height: auto;
+  }
+
+  .site-logo {
+    position: static;
+    transform: none;
+    margin-bottom: 10px;
+  }
+
+  .site-logo svg,
+  .site-logo img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .main-title {
+    font-size: 32px;
+  }
+
+  .site-description {
+    font-size: 18px;
+  }
+
+  .main-nav ul li a {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .category-grid {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 24px;
+  }
+
+  .site-description {
+    font-size: 15px;
+  }
+
+  /* Pure CSS Mobile Accordion Menu */
+  .menu-toggle-label {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .nav-toggle-checkbox:checked ~ .inside-navigation .main-nav {
+    display: block;
+  }
+
+  .main-nav > ul {
+    flex-direction: column;
+  }
+
+  .main-nav > ul > li {
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .main-nav ul li a {
+    line-height: 1.4;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .main-nav ul ul.sub-menu {
+    position: static;
+    box-shadow: none;
+    background-color: #262626;
+  }
+
+  .site-content {
+    padding: 8px;
+  }
+
+  .hero-section h1 {
+    font-size: 18px;
+  }
+
+  .intro-tagline,
+  .intro-social-links {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .marquee-track {
+    font-size: 13px;
+    animation-duration: 12s;
+  }
+
+  .job-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .job-box a {
+    height: 52px;
+    font-size: 11.5px;
+    padding: 4px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .category-card.span-mobile-full {
+    grid-column: 1 / -1;
+  }
+
+  .category-card-header {
+    font-size: 17px;
+    padding: 5px;
+  }
+
+  .sarkari-quick-list {
+    margin: 0 6px 8px 20px;
+  }
+
+  .sarkari-quick-list li {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .view-more-btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .info-container {
+    font-size: 13.5px;
+  }
+
+  .info-heading {
+    font-size: 17px;
+    padding: 6px 8px;
+  }
+
+  .info-list li {
+    font-size: 13.5px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
