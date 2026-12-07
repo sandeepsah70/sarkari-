@@ -45,12 +45,37 @@
     return JSON.parse(JSON.stringify(base));
   }
 
+  function migrateDataUrls(data) {
+    if (!data) return data;
+    var fixList = function (arr) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (x) {
+        if (!x || !x.href) return;
+        if (/^\/?posts\/[^/]+\.html$/i.test(x.href)) {
+          x.href = x.href.replace(/^\/?posts\/([^/]+)\.html$/i, "/post/$1");
+        } else if (/^post\.html\?job=/i.test(x.href)) {
+          x.href = "/post/" + x.href.replace(/^post\.html\?job=/i, "");
+        }
+      });
+    };
+    fixList(data.trending);
+    fixList(data.marquee);
+    Object.keys(data.categories || {}).forEach(function (k) {
+      fixList(data.categories[k].items);
+    });
+    return data;
+  }
+
   function loadData() {
     try {
       var raw = localStorage.getItem(DATA_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && parsed.categories) return parsed;
+        if (parsed && parsed.categories) {
+          migrateDataUrls(parsed);
+          saveData(parsed);
+          return parsed;
+        }
       }
     } catch (e) {}
     var def = cloneDefaultData();
@@ -288,7 +313,7 @@
   function makeCleanPostHref(slug) {
     var s = encodeURIComponent(slug || "post");
     if (window.location.protocol.indexOf("http") === 0) {
-      return "/posts/" + s + ".html";
+      return "/post/" + s;
     }
     return "post.html?job=" + s;
   }
@@ -297,7 +322,7 @@
     if (!postUrlPreview) return;
     var val = (postTitleInput.value || "").trim();
     var slug = val ? makeUniqueSlug(val, editIdInput.value || "") : "your-job-title";
-    postUrlPreview.innerHTML = "Post URL: <code>/posts/" + slug + ".html</code>";
+    postUrlPreview.innerHTML = "Post URL: <code>/post/" + slug + "</code>";
   }
 
   postTitleInput.addEventListener("input", updateUrlPreview);
@@ -657,7 +682,7 @@
       saveData(siteData);
       resetPostForm();
       renderDashboard();
-      showFormAlert("Post updated! URL: /posts/" + postSlug + ".html", "success");
+      showFormAlert("Post updated! URL: /post/" + postSlug, "success");
     } else {
       payload.isCustom = true;
       payload.href = makeCleanPostHref(postSlug);
@@ -667,7 +692,7 @@
         saveData(siteData);
         resetPostForm();
         renderDashboard();
-        showFormAlert("New post added! URL: /posts/" + postSlug + ".html", "success");
+        showFormAlert("New post added! URL: /post/" + postSlug, "success");
       }
     }
   });
