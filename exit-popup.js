@@ -4,6 +4,7 @@
   var SUBSCRIBERS_KEY = "jobalert_email_subscribers_v1";
   var SUBSCRIBED_FLAG = "jobalert_exit_subscribed";
   var DISMISSED_KEY = "jobalert_exit_dismissed";
+  var guardPushed = false;
 
   function loadSubscribers() {
     try {
@@ -32,6 +33,12 @@
     } catch (e) {
       return new Date().toISOString();
     }
+  }
+
+  function canShowPopup() {
+    if (localStorage.getItem(SUBSCRIBED_FLAG) === "1") return false;
+    if (sessionStorage.getItem(DISMISSED_KEY) === "1") return false;
+    return true;
   }
 
   function buildPopup() {
@@ -115,13 +122,12 @@
 
       setTimeout(function () {
         overlay.classList.remove("open");
-      }, 2200);
+      }, 2000);
     });
   }
 
   function showPopupOnce() {
-    if (localStorage.getItem(SUBSCRIBED_FLAG) === "1") return;
-    if (sessionStorage.getItem(DISMISSED_KEY) === "1") return;
+    if (!canShowPopup()) return false;
     var overlay = document.getElementById("exit-intent-overlay");
     if (!overlay) {
       buildPopup();
@@ -133,17 +139,47 @@
       if (inp) {
         setTimeout(function () { inp.focus(); }, 60);
       }
+      return true;
     }
+    return false;
+  }
+
+  function armBackButtonGuard() {
+    if (!canShowPopup()) return;
+    if (guardPushed && window.history.state && window.history.state.jobalertExitGuard) return;
+    try {
+      if (!window.history.state || !window.history.state.jobalertBase) {
+        window.history.replaceState({ jobalertBase: true }, "", window.location.href);
+      }
+      if (!window.history.state || !window.history.state.jobalertExitGuard) {
+        window.history.pushState({ jobalertExitGuard: true }, "", window.location.href);
+        guardPushed = true;
+      }
+    } catch (e) {}
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Do not run exit popup inside admin panel
     var path = window.location.pathname || "";
     if (path.indexOf("admin.html") !== -1) return;
 
     buildPopup();
 
-    // Desktop exit intent: mouse leaves viewport toward top edge (address bar / close tab)
+    // 1. Arm Back-Button guard initially AND after first user gesture (required by mobile Chrome/Safari)
+    armBackButtonGuard();
+    ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (evt) {
+      window.addEventListener(evt, function () {
+        armBackButtonGuard();
+      }, { once: true, passive: true });
+    });
+
+    // 2. Phone & PC Browser Back Button / Swipe Back detection
+    window.addEventListener("popstate", function () {
+      if (canShowPopup()) {
+        showPopupOnce();
+      }
+    });
+
+    // 3. PC Desktop Exit Intent: mouse moves toward top edge (close tab / back / address bar)
     document.addEventListener("mouseout", function (e) {
       if (!e) return;
       var from = e.relatedTarget || e.toElement;
@@ -152,13 +188,13 @@
       }
     });
 
-    // Touch / mobile fallback: fast upward scroll near top of page after user scrolled down
+    // 4. Mobile quick scroll-to-top exit gesture fallback
     var maxScroll = 0;
     var lastScrollY = 0;
     window.addEventListener("scroll", function () {
       var y = window.scrollY || window.pageYOffset || 0;
       if (y > maxScroll) maxScroll = y;
-      if (maxScroll > 280 && y < 40 && lastScrollY - y > 50) {
+      if (maxScroll > 260 && y < 40 && lastScrollY - y > 45) {
         showPopupOnce();
       }
       lastScrollY = y;
