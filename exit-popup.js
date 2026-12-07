@@ -35,7 +35,7 @@
     }
   }
 
-  function canAutoShow() {
+  function canShowPopup() {
     if (localStorage.getItem(SUBSCRIBED_FLAG) === "1") return false;
     if (sessionStorage.getItem(DISMISSED_KEY) === "1") return false;
     return true;
@@ -59,27 +59,12 @@
       ".exit-popup-submit{width:100%;background:#7a001e;color:#fff;border:none;padding:11px 16px;font-size:15.5px;font-weight:700;border-radius:5px;cursor:pointer;}" +
       ".exit-popup-msg{margin-top:12px;padding:10px 12px;border-radius:5px;font-size:13.5px;font-weight:600;display:none;}" +
       ".exit-popup-msg.error{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}" +
-      ".exit-popup-msg.success{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac;}" +
-      ".exit-bell-btn{position:fixed;right:16px;bottom:16px;z-index:9998;background:#7a001e;color:#fff;border:2px solid #d97706;border-radius:999px;padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.3);}" +
-      ".exit-bell-btn:hover{background:#520014;}";
+      ".exit-popup-msg.success{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac;}";
     document.head.appendChild(style);
   }
 
   function buildPopup() {
     injectFallbackStyles();
-
-    if (!document.getElementById("exit-bell-btn")) {
-      var bell = document.createElement("button");
-      bell.type = "button";
-      bell.id = "exit-bell-btn";
-      bell.className = "exit-bell-btn";
-      bell.textContent = "\uD83D\uDD14 Job Alerts (Gmail)";
-      bell.addEventListener("click", function () {
-        openPopup(true);
-      });
-      document.body.appendChild(bell);
-    }
-
     if (document.getElementById("exit-intent-overlay")) return;
 
     var overlay = document.createElement("div");
@@ -164,8 +149,8 @@
     });
   }
 
-  function openPopup(force) {
-    if (!force && !canAutoShow()) return false;
+  function showExitPopup() {
+    if (!canShowPopup()) return false;
     var overlay = document.getElementById("exit-intent-overlay");
     if (!overlay) {
       buildPopup();
@@ -183,7 +168,7 @@
   }
 
   function armBackButtonGuard() {
-    if (!canAutoShow()) return;
+    if (!canShowPopup()) return;
     if (guardPushed && window.history.state && window.history.state.jobalertExitGuard) return;
     try {
       if (!window.history.state || !window.history.state.jobalertBase) {
@@ -202,7 +187,7 @@
 
     buildPopup();
 
-    // 1. Arm Back-Button guard initially AND after user interaction (Phone Chrome/Safari & PC)
+    // 1. Arm Back-Button guard initially AND after user interaction (Phone & PC)
     armBackButtonGuard();
     ["pointerdown", "touchstart", "touchend", "click", "keydown", "scroll", "mousemove"].forEach(function (evt) {
       window.addEventListener(evt, function () {
@@ -214,46 +199,37 @@
       armBackButtonGuard();
     });
 
-    // 2. Phone & PC Browser Back Button / Swipe Back detection
+    // 2. Phone & PC Browser Back Button / Swipe Back Exit Intent
     window.addEventListener("popstate", function () {
-      if (canAutoShow()) {
-        openPopup(false);
-      }
+      showExitPopup();
     });
 
-    // 3. PC Desktop Exit Intent: mouse leaves top/viewport
+    // 3. PC Desktop Top-Edge Mouse Exit Intent
     document.documentElement.addEventListener("mouseleave", function (e) {
-      if (!e || e.clientY <= 35) {
-        openPopup(false);
+      if (!e || e.clientY <= 40) {
+        showExitPopup();
       }
     });
 
     document.addEventListener("mouseout", function (e) {
       if (!e) return;
       var from = e.relatedTarget || e.toElement;
-      if (!from && e.clientY <= 35) {
-        openPopup(false);
+      if (!from && e.clientY <= 40) {
+        showExitPopup();
       }
     });
 
-    // 4. Mobile quick scroll-up exit gesture
+    // 4. Mobile quick scroll-up near top exit gesture
     var maxScroll = 0;
     var lastScrollY = 0;
     window.addEventListener("scroll", function () {
       var y = window.scrollY || window.pageYOffset || 0;
       if (y > maxScroll) maxScroll = y;
-      if (maxScroll > 220 && y < 60 && lastScrollY - y > 35) {
-        openPopup(false);
+      if (maxScroll > 180 && y < 60 && lastScrollY - y > 35) {
+        showExitPopup();
       }
       lastScrollY = y;
     }, { passive: true });
-
-    // 5. Gentle 8-second fallback if visitor didn't trigger mouseleave/back yet
-    setTimeout(function () {
-      if (canAutoShow()) {
-        openPopup(false);
-      }
-    }, 8000);
   }
 
   if (document.readyState === "loading") {
