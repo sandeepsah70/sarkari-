@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /api.php
 Disallow: /data/
 
-Sitemap: https://job-alert.info/sitemap.xml
+Sitemap: https://www.job-alert.info/sitemap.xml
