@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Job Alert (job-alert.info)</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="admin-brand">
+      <h1>JOB ALERT&reg; &ndash; Admin Panel</h1>
+      <p>job-alert.info | Manage Jobs, Results, Admit Cards &amp; Updates</p>
+    </div>
+    <div class="admin-top-actions hidden" id="top-actions">
+      <a class="btn btn-gold" href="index.html">View Live Website</a>
+      <button type="button" class="btn btn-outline" id="toggle-pass-panel-btn">Change Password</button>
+      <button type="button" class="btn btn-secondary" id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <section class="login-wrapper" id="login-section">
+    <div class="login-card">
+      <div class="login-card-header">
+        <h2>Admin Login</h2>
+        <p>Sign in to Add, Update or Remove Job Alerts</p>
+      </div>
+      <div class="login-card-body">
+        <div class="alert alert-error hidden" id="login-error"></div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" class="form-control" placeholder="Enter username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-row">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
+              <button type="button" class="btn btn-outline" id="toggle-login-pass">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Admin Panel</button>
+        </form>
+        <div class="alert alert-info" style="margin-top:16px; margin-bottom:0;">
+          <strong>Default Login:</strong><br>
+          Username: <code>admin</code><br>
+          Password: <code>JobAlert@2026</code><br>
+          <small>(Login ke baad aap "Change Password" se naya password set kar sakte hain.)</small>
+        </div>
+        <div style="margin-top:12px; text-align:center;">
+          <a href="index.html" style="color:#ab183d; font-size:13.5px; font-weight:600; text-decoration:none;">&larr; Back to Job Alert Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="dashboard-container hidden" id="dashboard-section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Category Posts</h3>
+        <p class="stat-num" id="stat-total-posts">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Latest Jobs</h3>
+        <p class="stat-num" id="stat-latest-jobs">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Results</h3>
+        <p class="stat-num" id="stat-results">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Admit Cards</h3>
+        <p class="stat-num" id="stat-admitcards">0</p>
+      </div>
+    </div>
+
+    <!-- Change Password Panel (Collapsible) -->
+    <section class="panel-card password-panel hidden" id="password-panel" style="margin-bottom:20px;">
+      <div class="panel-card-header">
+        <span>Change Admin Login &amp; Password</span>
+      </div>
+      <div class="panel-card-body">
+        <div class="alert hidden" id="pass-msg"></div>
+        <form id="change-pass-form" class="form-grid-2">
+          <div class="form-group">
+            <label for="current-pass">Current Password</label>
+            <input type="password" id="current-pass" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="new-username">New Username</label>
+            <input type="text" id="new-username" class="form-control" value="admin" required>
+          </div>
+          <div class="form-group">
+            <label for="new-pass">New Password (min 5 chars)</label>
+            <input type="password" id="new-pass" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="confirm-pass">Confirm New Password</label>
+            <input type="password" id="confirm-pass" class="form-control" required>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">Update Credentials</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="panel-grid">
+      <!-- Add / Update Form -->
+      <section class="panel-card">
+        <div class="panel-card-header">
+          <span id="form-title-header">Add New Job / Notification</span>
+        </div>
+        <div class="panel-card-body">
+          <div class="alert hidden" id="form-alert"></div>
+          <form id="post-form">
+            <input type="hidden" id="edit-id">
+            <input type="hidden" id="edit-original-cat">
+
+            <div class="form-group">
+              <label for="post-category">Section / Category</label>
+              <select id="post-category" class="form-control">
+                <option value="latestjob">Latest Job</option>
+                <option value="result">Result</option>
+                <option value="admitcard">Admit Card</option>
+                <option value="answerkey">Answer Key</option>
+                <option value="syllabus">Syllabus</option>
+                <option value="admission">Admission</option>
+                <option value="certificate">Certificate</option>
+                <option value="outsourcing">Outsourcing / Offline Jobs</option>
+                <option value="important">Important</option>
+                <option value="up-scholarship">UP Scholarship</option>
+                <option value="trending">Top 8 Trending Color Boxes</option>
+                <option value="marquee">Marquee Ticker</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="trending-color-group">
+              <label for="trending-color">Box Color</label>
+              <select id="trending-color" class="form-control">
+                <option value="bg-olive">Olive Green</option>
+                <option value="bg-royal">Royal Blue</option>
+                <option value="bg-orange">Orange</option>
+                <option value="bg-crimson">Crimson Red</option>
+                <option value="bg-redorange">Bright Red-Orange</option>
+                <option value="bg-green">Dark Green</option>
+                <option value="bg-magenta">Magenta Pink</option>
+                <option value="bg-sky">Sky Blue</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="marquee-row-group">
+              <label for="marquee-row">Marquee Row</label>
+              <select id="marquee-row" class="form-control">
+                <option value="1">Row 1</option>
+                <option value="2">Row 2</option>
+                <option value="3">Row 3</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="post-title">Job / Post Title *</label>
+              <input type="text" id="post-title" class="form-control" placeholder="e.g. SSC CGL 2026 Online Form" required>
+            </div>
+
+            <div class="form-group">
+              <label for="post-short">Short Information</label>
+              <textarea id="post-short" class="form-control" rows="2" placeholder="Brief summary about recruitment / exam..."></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="post-dates">Important Dates (1 per line)</label>
+                <textarea id="post-dates" class="form-control" rows="3" placeholder="Apply Start: 10/12/2026&#10;Last Date: 31/12/2026"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="post-fee">Application Fee (1 per line)</label>
+                <textarea id="post-fee" class="form-control" rows="3" placeholder="Gen / OBC: Rs. 100/-&#10;SC / ST: Rs. 0/-"></textarea>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="post-vacancies">Total Vacancies</label>
+                <input type="text" id="post-vacancies" class="form-control" placeholder="e.g. 1200 Posts">
+              </div>
+              <div class="form-group">
+                <label for="post-age">Age Limit</label>
+                <input type="text" id="post-age" class="form-control" placeholder="e.g. 18 - 27 Years">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="post-eligibility">Eligibility / Qualification</label>
+              <input type="text" id="post-eligibility" class="form-control" placeholder="e.g. Bachelor Degree in Any Stream">
+            </div>
+
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary" id="save-post-btn" style="flex:1;">Add Post to Website</button>
+              <button type="button" class="btn btn-outline hidden" id="cancel-edit-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Manage Existing Posts -->
+      <section class="panel-card">
+        <div class="panel-card-header">
+          <span>Manage Existing Posts (Update / Remove)</span>
+        </div>
+        <div class="panel-card-body">
+          <div class="toolbar-row">
+            <select id="filter-category" class="form-control">
+              <option value="all">All Categories</option>
+              <option value="latestjob">Latest Job</option>
+              <option value="result">Result</option>
+              <option value="admitcard">Admit Card</option>
+              <option value="answerkey">Answer Key</option>
+              <option value="syllabus">Syllabus</option>
+              <option value="admission">Admission</option>
+              <option value="certificate">Certificate</option>
+              <option value="outsourcing">Outsourcing / Offline Jobs</option>
+              <option value="important">Important</option>
+              <option value="up-scholarship">UP Scholarship</option>
+              <option value="trending">Top 8 Trending Boxes</option>
+              <option value="marquee">Marquee Ticker</option>
+            </select>
+            <input type="search" id="search-input" class="form-control" placeholder="Search job title...">
+          </div>
+
+          <div class="posts-table-wrap">
+            <table class="posts-table">
+              <thead>
+                <tr>
+                  <th>Post Title</th>
+                  <th style="width:140px;">Category</th>
+                  <th style="width:205px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="posts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Backup & Reset Utility Bar -->
+    <div class="utility-bar">
+      <div>
+        <strong>Backup &amp; Restore:</strong> Apne changes ko JSON file ke roop me save ya restore karein.
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-secondary btn-sm" id="export-json-btn">Export Backup (JSON)</button>
+        <label class="btn btn-outline btn-sm" style="margin:0;">
+          Import Backup
+          <input type="file" id="import-json-input" accept="application/json" class="hidden">
+        </label>
+        <button type="button" class="btn btn-danger btn-sm" id="reset-default-btn">Reset to Default</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="site-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

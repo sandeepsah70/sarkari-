@@ -1,0 +1,115 @@
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "jobalert_site_data_v1";
+
+  function getStoredData() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.categories) return parsed;
+    } catch (e) {
+      return null;
+    }
+    return null;
+  }
+
+  function buildItemHref(catKey, item) {
+    if (item.isCustom || item.isEdited) {
+      return "post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id);
+    }
+    return item.href || ("post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id));
+  }
+
+  function renderCategoryList(ulElement, catKey, items) {
+    if (!ulElement || !Array.isArray(items)) return;
+    ulElement.innerHTML = "";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = buildItemHref(catKey, item);
+      a.textContent = item.title || "Untitled Post";
+      li.appendChild(a);
+      ulElement.appendChild(li);
+    });
+  }
+
+  function syncHomePage(data) {
+    // 1. Sync Trending 8-box grid
+    var jobGrid = document.querySelector(".job-grid");
+    if (jobGrid && Array.isArray(data.trending)) {
+      jobGrid.innerHTML = "";
+      data.trending.forEach(function (box) {
+        var wrap = document.createElement("div");
+        wrap.className = "job-box";
+        var a = document.createElement("a");
+        a.className = box.colorClass || "bg-royal";
+        a.href = (box.isCustom || box.isEdited)
+          ? ("post.html?cat=trending&id=" + encodeURIComponent(box.id))
+          : (box.href || "latestjob.html");
+        a.textContent = box.title || "";
+        wrap.appendChild(a);
+        jobGrid.appendChild(wrap);
+      });
+    }
+
+    // 2. Sync Marquee rows
+    var marqueeTracks = document.querySelectorAll(".marquee-section .marquee-track");
+    if (marqueeTracks.length > 0 && Array.isArray(data.marquee)) {
+      marqueeTracks.forEach(function (track, idx) {
+        var rowNum = idx + 1;
+        var rowItems = data.marquee.filter(function (m) {
+          return Number(m.row) === rowNum;
+        });
+        if (rowItems.length === 0) return;
+        track.innerHTML = "";
+        rowItems.forEach(function (item, itemIdx) {
+          if (itemIdx > 0) {
+            track.appendChild(document.createTextNode(" || "));
+          }
+          var a = document.createElement("a");
+          a.href = (item.isCustom || item.isEdited)
+            ? ("post.html?cat=marquee&id=" + encodeURIComponent(item.id))
+            : (item.href || "latestjob.html");
+          a.textContent = item.title || "";
+          track.appendChild(a);
+        });
+      });
+    }
+
+    // 3. Sync Category Cards
+    var cards = document.querySelectorAll(".category-card");
+    cards.forEach(function (card) {
+      var headerLink = card.querySelector(".category-card-header a");
+      var ul = card.querySelector("ul.sarkari-quick-list");
+      if (!headerLink || !ul) return;
+      var hrefAttr = headerLink.getAttribute("href") || "";
+      var catKey = hrefAttr.replace(/\.html$/i, "");
+      if (data.categories[catKey] && Array.isArray(data.categories[catKey].items)) {
+        renderCategoryList(ul, catKey, data.categories[catKey].items);
+      }
+    });
+  }
+
+  function syncCategoryPage(data, pageName) {
+    var catKey = pageName.replace(/\.html$/i, "");
+    var listUl = document.querySelector(".full-list-box ul.sarkari-quick-list");
+    if (listUl && data.categories[catKey] && Array.isArray(data.categories[catKey].items)) {
+      renderCategoryList(listUl, catKey, data.categories[catKey].items);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var data = getStoredData();
+    if (!data) return;
+
+    var path = window.location.pathname || "";
+    var fileName = path.split("/").pop() || "index.html";
+    if (fileName === "" || fileName === "index.html") {
+      syncHomePage(data);
+    } else {
+      syncCategoryPage(data, fileName);
+    }
+  });
+})();
