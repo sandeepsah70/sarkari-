@@ -23,12 +23,20 @@
       .replace(/^-+|-+$/g, "") || "post";
   }
 
+  function makeCleanPostUrl(slug) {
+    var cleanSlug = encodeURIComponent(slug || "post");
+    if (window.location.protocol.indexOf("http") === 0) {
+      return "/posts/" + cleanSlug + ".html";
+    }
+    return "post.html?job=" + cleanSlug;
+  }
+
   function buildItemHref(catKey, item) {
     if (item.isCustom || item.isEdited || item.customHtml || item.customCss) {
       var slug = item.slug || slugifyTitle(item.title || item.id);
-      return "post.html?job=" + encodeURIComponent(slug);
+      return makeCleanPostUrl(slug);
     }
-    return item.href || ("post.html?job=" + encodeURIComponent(item.slug || slugifyTitle(item.title || item.id)));
+    return item.href || makeCleanPostUrl(item.slug || slugifyTitle(item.title || item.id));
   }
 
   function renderCategoryList(ulElement, catKey, items) {
@@ -55,7 +63,7 @@
         var a = document.createElement("a");
         a.className = box.colorClass || "bg-royal";
         a.href = (box.isCustom || box.isEdited || box.customHtml || box.customCss)
-          ? ("post.html?job=" + encodeURIComponent(box.slug || slugifyTitle(box.title || box.id)))
+          ? makeCleanPostUrl(box.slug || slugifyTitle(box.title || box.id))
           : (box.href || "latestjob.html");
         a.textContent = box.title || "";
         wrap.appendChild(a);
@@ -79,7 +87,7 @@
           }
           var a = document.createElement("a");
           a.href = (item.isCustom || item.isEdited || item.customHtml || item.customCss)
-            ? ("post.html?job=" + encodeURIComponent(item.slug || slugifyTitle(item.title || item.id)))
+            ? makeCleanPostUrl(item.slug || slugifyTitle(item.title || item.id))
             : (item.href || "latestjob.html");
           a.textContent = item.title || "";
           track.appendChild(a);

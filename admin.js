@@ -285,11 +285,19 @@
     return candidate;
   }
 
+  function makeCleanPostHref(slug) {
+    var s = encodeURIComponent(slug || "post");
+    if (window.location.protocol.indexOf("http") === 0) {
+      return "/posts/" + s + ".html";
+    }
+    return "post.html?job=" + s;
+  }
+
   function updateUrlPreview() {
     if (!postUrlPreview) return;
     var val = (postTitleInput.value || "").trim();
     var slug = val ? makeUniqueSlug(val, editIdInput.value || "") : "your-job-title";
-    postUrlPreview.innerHTML = "Post URL: <code>post.html?job=" + slug + "</code>";
+    postUrlPreview.innerHTML = "Post URL: <code>/posts/" + slug + ".html</code>";
   }
 
   postTitleInput.addEventListener("input", updateUrlPreview);
@@ -520,8 +528,8 @@
       openBtn.textContent = "View";
       var itemSlug = entry.item.slug || slugifyTitle(entry.item.title || entry.item.id);
       openBtn.href = (entry.item.isCustom || entry.item.isEdited || entry.item.customHtml || entry.item.customCss)
-        ? ("post.html?job=" + encodeURIComponent(itemSlug))
-        : (entry.item.href || ("post.html?job=" + encodeURIComponent(itemSlug)));
+        ? makeCleanPostHref(itemSlug)
+        : (entry.item.href || makeCleanPostHref(itemSlug));
 
       wrap.appendChild(upBtn);
       wrap.appendChild(downBtn);
@@ -635,7 +643,7 @@
       var origArr = getTargetArray(origCat);
       var existingIdx = origArr ? origArr.findIndex(function (x) { return x.id === editingId; }) : -1;
       var existingObj = existingIdx !== -1 ? origArr[existingIdx] : null;
-      payload.href = "post.html?job=" + encodeURIComponent(postSlug);
+      payload.href = makeCleanPostHref(postSlug);
       payload.isCustom = existingObj ? Boolean(existingObj.isCustom) : false;
       payload.isEdited = true;
 
@@ -649,17 +657,17 @@
       saveData(siteData);
       resetPostForm();
       renderDashboard();
-      showFormAlert("Post updated! URL: post.html?job=" + postSlug, "success");
+      showFormAlert("Post updated! URL: /posts/" + postSlug + ".html", "success");
     } else {
       payload.isCustom = true;
-      payload.href = "post.html?job=" + encodeURIComponent(postSlug);
+      payload.href = makeCleanPostHref(postSlug);
       var destArr = getTargetArray(targetCat);
       if (destArr) {
         destArr.unshift(payload);
         saveData(siteData);
         resetPostForm();
         renderDashboard();
-        showFormAlert("New post added! URL: post.html?job=" + postSlug, "success");
+        showFormAlert("New post added! URL: /posts/" + postSlug + ".html", "success");
       }
     }
   });
