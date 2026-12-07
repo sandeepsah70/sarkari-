@@ -221,7 +221,7 @@ if ($action === 'save_post' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($postHtml !== '' && $slug !== '') {
-        $postHtml = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $postHtml);
+        $postHtml = preg_replace('/<script\b(?![^>]*type=["\']application\/ld\+json["\'])[^>]*>.*?<\/script>/is', '', $postHtml);
         // Re-inject exit-popup.js cleanly at the end if stripped by script sanitizer
         if (strpos($postHtml, 'exit-popup.js') === false) {
             $postHtml = str_replace('</body>', "  <script src=\"/exit-popup.js?v=5\"></script>\n</body>", $postHtml);

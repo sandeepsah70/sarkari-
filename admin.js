@@ -1029,6 +1029,7 @@
       (catKey === "trending" ? "Trending Job" : catKey === "marquee" ? "Announcement" : "Latest Job");
     var catPage = (siteData.categories[catKey] && "https://www.job-alert.info/" + (siteData.categories[catKey].page || (catKey + ".html")).replace(/^\//, "")) || "https://www.job-alert.info/";
     var postSlugVal = item.slug || slugifyTitle(item.title || item.id || "post");
+    var postFullUrl = "https://www.job-alert.info/post/" + postSlugVal;
     var titleEsc = escapeHtmlText(item.title || "Job Post");
     var catEsc = escapeHtmlText(catLabel);
 
@@ -1064,10 +1065,52 @@
         '</ul></td></tr></tbody></table>';
     }
 
+    var schemaDesc = (item.shortInfo && item.shortInfo.trim())
+      ? item.shortInfo.trim()
+      : ((item.title || "Job Post") + " - Complete details, important dates, application fee, age limit, and official links on job-alert.info.");
+    var breadcrumbItems = [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.job-alert.info/" }
+    ];
+    if (catPage !== "https://www.job-alert.info/") {
+      breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": catLabel, "item": catPage });
+      breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": (item.title || "Job Post"), "item": postFullUrl });
+    } else {
+      breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": (item.title || "Job Post"), "item": postFullUrl });
+    }
+    var schemaObj = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": postFullUrl + "#article",
+          "headline": item.title || "Job Post",
+          "description": schemaDesc,
+          "url": postFullUrl,
+          "mainEntityOfPage": { "@type": "WebPage", "@id": postFullUrl },
+          "articleSection": catLabel,
+          "inLanguage": "en-US",
+          "author": { "@type": "Organization", "name": "JOB ALERT", "url": "https://www.job-alert.info/" },
+          "publisher": {
+            "@type": "Organization",
+            "name": "JOB ALERT",
+            "url": "https://www.job-alert.info/",
+            "logo": { "@type": "ImageObject", "url": "https://www.job-alert.info/favicon.svg" }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": postFullUrl + "#breadcrumb",
+          "itemListElement": breadcrumbItems
+        }
+      ]
+    };
+    var schemaScriptTag = '  <script type="application/ld+json">\n  ' + JSON.stringify(schemaObj).replace(/<\//g, '<\\/') + '\n  </script>\n';
+
     return '<!DOCTYPE html>\n<html lang="en-US">\n<head>\n' +
       '  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
       '  <title>' + titleEsc + ' | job-alert.info</title>\n' +
-      '  <link rel="canonical" href="https://www.job-alert.info/post/' + escapeHtmlText(postSlugVal) + '">\n' +
+      '  <link rel="canonical" href="' + escapeHtmlText(postFullUrl) + '">\n' +
+      schemaScriptTag +
       '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
       '  <link rel="stylesheet" href="/style.css">' + customStyleTag + '\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
