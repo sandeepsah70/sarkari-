@@ -175,7 +175,7 @@
     </div>
   </footer>
 
-  <script src="/site-data.js?v=4"></script>
+  <script src="/site-data.js?v=5"></script>
   <script>
     (function () {
       function slugifyTitle(text) {
@@ -328,7 +328,7 @@
       }
 
       if (window.fetch) {
-        fetch("/site-data.js?v=4on?t=" + Date.now(), { cache: "no-store" })
+        fetch("/site-data.js?v=5on?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (remoteData) {
             var hit = findPost(remoteData);

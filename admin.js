@@ -185,6 +185,20 @@
       dashboardSection.classList.remove("hidden");
       topActions.classList.remove("hidden");
       renderDashboard();
+      if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
+        fetch("/site-data.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (remoteData) {
+            if (!remoteData || !remoteData.categories) return;
+            if (Number(remoteData.updatedAt || 0) > Number(siteData.updatedAt || 0)) {
+              migrateDataUrls(remoteData);
+              siteData = remoteData;
+              localStorage.setItem(DATA_KEY, JSON.stringify(siteData));
+              renderDashboard();
+            }
+          })
+          .catch(function () {});
+      }
     } else {
       loginSection.classList.remove("hidden");
       dashboardSection.classList.add("hidden");
@@ -998,13 +1012,41 @@
 
   function autoPublishIfEnabled(commitMsg, postPayload, slugToDelete) {
     var cfg = getGhConfig();
-    if (cfg.token && cfg.autoPublish !== false) {
+    if (!cfg.token) {
+      showFormAlert("Saved in THIS browser ONLY! Phone par show karne ke liye upar 'GitHub Live Publish' box me apna GitHub Token daal kar Save karein.", "error");
+      setGhStatus("<strong>Action Required:</strong> Yeh post abhi sirf isi Laptop me save hua hai. Phone aur sabhi visitors ko dikhane ke liye yahan apna GitHub Token daal kar <strong>Save GitHub Settings</strong> aur <strong>Publish All to Live Site Now</strong> par click karein.", "error");
+      return;
+    }
+    if (cfg.autoPublish !== false) {
       publishToGitHub(commitMsg, postPayload, slugToDelete);
     }
   }
 
+  async function publishAllCustomAndCatalog() {
+    var cfg = getGhConfig();
+    if (!cfg.token) {
+      setGhStatus("<strong>Pehle GitHub Token enter karke Save karein!</strong>", "error");
+      if (ghTokenInput) ghTokenInput.focus();
+      return;
+    }
+    setGhStatus("Publishing all custom posts & live catalog to GitHub...", "info");
+    try {
+      var flat = getFlatItems().filter(function (e) {
+        return e.item.isCustom || e.item.isEdited;
+      });
+      for (var i = 0; i < flat.length; i++) {
+        var slug = flat[i].item.slug || slugifyTitle(flat[i].item.title || flat[i].item.id);
+        var htmlDoc = buildStaticPostHtml(flat[i].catKey, flat[i].item);
+        await ghPutFile(cfg.repo, cfg.branch, "post/" + slug + ".html", htmlDoc, "Publish " + slug, cfg.token);
+      }
+      await publishToGitHub("Sync live site catalog from Admin Panel", null, null);
+    } catch (err) {
+      setGhStatus("<strong>Publish Error:</strong> " + escapeHtmlText(err.message || err), "error");
+    }
+  }
+
   if (ghForm) {
-    ghForm.addEventListener("submit", function (e) {
+    ghForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       var cfg = {
         repo: (ghRepoInput.value || "sandeepsah70/sarkari-").trim(),
@@ -1013,10 +1055,26 @@
         autoPublish: ghAutoCheck ? ghAutoCheck.checked : true
       };
       saveGhConfig(cfg);
-      if (cfg.token) {
-        setGhStatus("<strong>GitHub Settings Saved!</strong> Ab aap \"Publish All to Live Site Now\" dabayein ya koi bhi post add/edit karein.", "success");
-      } else {
+      if (!cfg.token) {
         setGhStatus("<strong>Token Empty:</strong> Live publish karne ke liye GitHub Token enter karein.", "error");
+        return;
+      }
+      setGhStatus("Verifying GitHub Token with " + escapeHtmlText(cfg.repo) + "...", "info");
+      try {
+        var res = await fetch("https://api.github.com/repos/" + cfg.repo, {
+          headers: { "Authorization": "Bearer " + cfg.token, "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) {
+          throw new Error("Token invalid ya repo access nahi hai (HTTP " + res.status + ")");
+        }
+        var repoJson = await res.json();
+        if (repoJson.permissions && repoJson.permissions.push === false) {
+          throw new Error("Is token ke paas 'repo' write/push permission nahi hai.");
+        }
+        setGhStatus("<strong>GitHub Verified &amp; Connected!</strong> Ab aapke Laptop wale posts ko live GitHub par publish kiya ja raha hai...", "success");
+        await publishAllCustomAndCatalog();
+      } catch (err) {
+        setGhStatus("<strong>GitHub Token Error:</strong> " + escapeHtmlText(err.message || err), "error");
       }
     });
   }
@@ -1032,28 +1090,7 @@
   }
 
   if (publishNowBtn) {
-    publishNowBtn.addEventListener("click", async function () {
-      var cfg = getGhConfig();
-      if (!cfg.token) {
-        setGhStatus("<strong>Pehle GitHub Token enter karke Save karein!</strong>", "error");
-        if (ghTokenInput) ghTokenInput.focus();
-        return;
-      }
-      setGhStatus("Publishing all custom posts & live catalog to GitHub...", "info");
-      try {
-        var flat = getFlatItems().filter(function (e) {
-          return e.item.isCustom || e.item.isEdited;
-        });
-        for (var i = 0; i < flat.length; i++) {
-          var slug = flat[i].item.slug || slugifyTitle(flat[i].item.title || flat[i].item.id);
-          var htmlDoc = buildStaticPostHtml(flat[i].catKey, flat[i].item);
-          await ghPutFile(cfg.repo, cfg.branch, "post/" + slug + ".html", htmlDoc, "Publish " + slug, cfg.token);
-        }
-        await publishToGitHub("Sync live site catalog from Admin Panel", null, null);
-      } catch (err) {
-        setGhStatus("<strong>Publish Error:</strong> " + escapeHtmlText(err.message || err), "error");
-      }
-    });
+    publishNowBtn.addEventListener("click", publishAllCustomAndCatalog);
   }
 
   // Quick-Add buttons (+ Add Top Box, + Add Marquee, + Add Latest Job)
