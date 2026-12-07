@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post Details | Job Alert - job-alert.info</title>
+  <link rel="canonical" id="canonical-link" href="https://www.job-alert.info/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -256,6 +257,11 @@
       }
 
       document.title = found.title + " | job-alert.info";
+      var canonEl = document.getElementById("canonical-link");
+      if (canonEl) {
+        var finalSlug = found.slug || slugifyTitle(found.title) || jobSlug;
+        canonEl.href = "https://www.job-alert.info/post/" + encodeURIComponent(finalSlug);
+      }
       document.getElementById("crumb-cat-link").textContent = catLabel;
       document.getElementById("crumb-cat-link").href = catPage;
       document.getElementById("crumb-title").textContent = found.title;

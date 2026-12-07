@@ -1028,6 +1028,7 @@
     var catLabel = (siteData.categories[catKey] && siteData.categories[catKey].label) ||
       (catKey === "trending" ? "Trending Job" : catKey === "marquee" ? "Announcement" : "Latest Job");
     var catPage = (siteData.categories[catKey] && "/" + (siteData.categories[catKey].page || (catKey + ".html"))) || "/";
+    var postSlugVal = item.slug || slugifyTitle(item.title || item.id || "post");
     var titleEsc = escapeHtmlText(item.title || "Job Post");
     var catEsc = escapeHtmlText(catLabel);
 
@@ -1066,6 +1067,7 @@
     return '<!DOCTYPE html>\n<html lang="en-US">\n<head>\n' +
       '  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
       '  <title>' + titleEsc + ' | job-alert.info</title>\n' +
+      '  <link rel="canonical" href="https://www.job-alert.info/post/' + escapeHtmlText(postSlugVal) + '">\n' +
       '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
       '  <link rel="stylesheet" href="/style.css">' + customStyleTag + '\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
