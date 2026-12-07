@@ -101,6 +101,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.location.protocol.indexOf("http") === 0 && window.location.pathname === "/index.html") {
+      try {
+        window.history.replaceState(null, "", "/" + window.location.search + window.location.hash);
+      } catch (e) {}
+    }
+
     var data = getStoredData();
     if (!data) return;
 
