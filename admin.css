@@ -346,6 +346,53 @@ body {
   margin-left: 4px;
 }
 
+.badge-code {
+  background: #dbeafe;
+  color: #1e40af;
+  margin-left: 4px;
+}
+
+.code-editor {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+.code-editor:focus {
+  border-color: var(--border-gold);
+  outline: 2px solid rgba(250, 175, 71, 0.35);
+}
+
+.preview-box {
+  margin-top: 14px;
+  border: 1px solid var(--border-gray);
+  border-radius: 5px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.preview-box-header {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.preview-frame {
+  width: 100%;
+  min-height: 300px;
+  border: 0;
+  background: #ffffff;
+  display: block;
+}
+
 .row-actions {
   display: flex;
   flex-wrap: wrap;

@@ -16,7 +16,7 @@
   }
 
   function buildItemHref(catKey, item) {
-    if (item.isCustom || item.isEdited) {
+    if (item.isCustom || item.isEdited || item.customHtml || item.customCss) {
       return "post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id);
     }
     return item.href || ("post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id));

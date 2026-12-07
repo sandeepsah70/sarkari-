@@ -59,6 +59,9 @@
         <strong>Short Information :</strong> Complete recruitment and exam summary on <strong>job-alert.info</strong>.
       </p>
 
+      <div id="custom-html-render" class="custom-html-render" style="display:none;"></div>
+
+      <div id="default-summary-wrap">
       <table class="post-summary-table">
         <thead>
           <tr>
@@ -114,6 +117,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div class="card-footer-btn">
         <a class="view-more-btn" id="back-cat-btn" href="latestjob.html">&larr; Back to Category</a>
@@ -233,6 +237,43 @@
           li.textContent = line;
           ul.appendChild(li);
         });
+      }
+
+      var customContainer = document.getElementById("custom-html-render");
+      var defaultWrap = document.getElementById("default-summary-wrap");
+      var hasCustomCode = Boolean((found.customHtml && found.customHtml.trim()) || (found.customCss && found.customCss.trim()));
+
+      if (hasCustomCode) {
+        var rawHtml = (found.customHtml || "").replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+        var rawCss = (found.customCss || "").replace(/<\/?style[^>]*>/gi, "").trim();
+        var inlineStyles = [];
+
+        rawHtml = rawHtml.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, function (_m, inner) {
+          if (inner && inner.trim()) inlineStyles.push(inner.trim());
+          return "";
+        });
+
+        var bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+        if (bodyMatch) {
+          rawHtml = bodyMatch[1];
+        }
+
+        var combinedCss = inlineStyles.concat(rawCss ? [rawCss] : []).join("\n").trim();
+        if (combinedCss) {
+          var styleEl = document.createElement("style");
+          styleEl.id = "custom-post-css";
+          styleEl.textContent = combinedCss;
+          document.head.appendChild(styleEl);
+        }
+
+        if (rawHtml.trim()) {
+          customContainer.innerHTML = rawHtml;
+          customContainer.style.display = "block";
+          defaultWrap.style.display = "none";
+          if (!found.shortInfo || !found.shortInfo.trim()) {
+            shortInfoEl.style.display = "none";
+          }
+        }
       }
 
       fillLines("dates-list", found.importantDates, "Notification Released: 2026\nApplication Status: Active");

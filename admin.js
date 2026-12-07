@@ -88,6 +88,12 @@
   var postVacanciesInput = document.getElementById("post-vacancies");
   var postAgeInput = document.getElementById("post-age");
   var postEligInput = document.getElementById("post-eligibility");
+  var postCustomHtmlInput = document.getElementById("post-custom-html");
+  var postCustomCssInput = document.getElementById("post-custom-css");
+  var previewCodeBtn = document.getElementById("preview-code-btn");
+  var closePreviewBtn = document.getElementById("close-preview-btn");
+  var codePreviewBox = document.getElementById("code-preview-box");
+  var codePreviewFrame = document.getElementById("code-preview-frame");
   var trendingColorGroup = document.getElementById("trending-color-group");
   var trendingColorSelect = document.getElementById("trending-color");
   var marqueeRowGroup = document.getElementById("marquee-row-group");
@@ -211,6 +217,47 @@
     passMsg.classList.remove("hidden");
   });
 
+  function extractHtmlAndCss(rawHtml, rawCss) {
+    var htmlStr = (rawHtml || "").replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+    var cssStr = (rawCss || "").replace(/<\/?style[^>]*>/gi, "").trim();
+
+    var inlineStyles = [];
+    htmlStr = htmlStr.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, function (_m, inner) {
+      if (inner && inner.trim()) inlineStyles.push(inner.trim());
+      return "";
+    });
+
+    var bodyMatch = htmlStr.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if (bodyMatch) {
+      htmlStr = bodyMatch[1];
+    }
+
+    var combinedCss = inlineStyles.concat(cssStr ? [cssStr] : []).join("\n");
+    return { html: htmlStr.trim(), css: combinedCss.trim() };
+  }
+
+  function renderCodePreview() {
+    var parsed = extractHtmlAndCss(postCustomHtmlInput.value, postCustomCssInput.value);
+    if (!parsed.html && !parsed.css) {
+      showFormAlert("Preview dekhne ke liye pehle Custom HTML ya CSS code paste karein.", "error");
+      return;
+    }
+    var titleText = (postTitleInput.value || "Job Preview").replace(/</g, "&lt;");
+    var doc = "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><style>" +
+      "body{font-family:Arial,Helvetica,sans-serif;margin:14px;color:#212121;line-height:1.45;}" +
+      "table{max-width:100%;border-collapse:collapse;}" +
+      "</style><style>" + parsed.css + "</style></head><body>" +
+      (parsed.html || ("<h3>" + titleText + "</h3><p>CSS applied successfully.</p>")) +
+      "</body></html>";
+    codePreviewFrame.srcdoc = doc;
+    codePreviewBox.classList.remove("hidden");
+  }
+
+  previewCodeBtn.addEventListener("click", renderCodePreview);
+  closePreviewBtn.addEventListener("click", function () {
+    codePreviewBox.classList.add("hidden");
+  });
+
   function resetPostForm() {
     postForm.reset();
     editIdInput.value = "";
@@ -218,6 +265,7 @@
     formTitleHeader.textContent = "Add New Job / Notification";
     savePostBtn.textContent = "Add Post to Website";
     cancelEditBtn.classList.add("hidden");
+    codePreviewBox.classList.add("hidden");
     updateCategoryFieldVisibility();
   }
 
@@ -299,6 +347,12 @@
         bEdit.textContent = "Updated";
         tdTitle.appendChild(bEdit);
       }
+      if (entry.item.customHtml || entry.item.customCss) {
+        var bCode = document.createElement("span");
+        bCode.className = "badge badge-code";
+        bCode.textContent = "HTML+CSS";
+        tdTitle.appendChild(bCode);
+      }
       tr.appendChild(tdTitle);
 
       // Category cell
@@ -348,8 +402,16 @@
         removeItem(entry.catKey, entry.item.id, entry.item.title);
       });
 
+      var openBtn = document.createElement("a");
+      openBtn.className = "btn btn-outline btn-sm";
+      openBtn.textContent = "View";
+      openBtn.href = (entry.item.isCustom || entry.item.isEdited || entry.item.customHtml || entry.item.customCss)
+        ? ("post.html?cat=" + encodeURIComponent(entry.catKey) + "&id=" + encodeURIComponent(entry.item.id))
+        : (entry.item.href || ("post.html?cat=" + encodeURIComponent(entry.catKey) + "&id=" + encodeURIComponent(entry.item.id)));
+
       wrap.appendChild(upBtn);
       wrap.appendChild(downBtn);
+      wrap.appendChild(openBtn);
       wrap.appendChild(editBtn);
       wrap.appendChild(delBtn);
       tdAct.appendChild(wrap);
@@ -389,6 +451,8 @@
     postVacanciesInput.value = item.vacancies || "";
     postAgeInput.value = item.ageLimit || "";
     postEligInput.value = item.eligibility || "";
+    postCustomHtmlInput.value = item.customHtml || "";
+    postCustomCssInput.value = item.customCss || "";
 
     if (catKey === "trending") {
       trendingColorSelect.value = item.colorClass || "bg-royal";
@@ -438,7 +502,9 @@
       applicationFee: (postFeeInput.value || "").trim(),
       vacancies: (postVacanciesInput.value || "").trim(),
       ageLimit: (postAgeInput.value || "").trim(),
-      eligibility: (postEligInput.value || "").trim()
+      eligibility: (postEligInput.value || "").trim(),
+      customHtml: postCustomHtmlInput.value || "",
+      customCss: postCustomCssInput.value || ""
     };
 
     if (targetCat === "trending") {

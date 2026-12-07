@@ -773,6 +773,16 @@ a:focus {
   text-align: center;
 }
 
+.custom-html-render {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+
+.custom-html-render table {
+  max-width: 100%;
+}
+
 /* =========================================================
    FOOTER
    ========================================================= */

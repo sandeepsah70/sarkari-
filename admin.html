@@ -197,9 +197,28 @@
               <input type="text" id="post-eligibility" class="form-control" placeholder="e.g. Bachelor Degree in Any Stream">
             </div>
 
-            <div style="display:flex; gap:8px;">
+            <div class="form-group">
+              <label for="post-custom-html">Custom HTML Code (Optional &ndash; Paste Job Page HTML)</label>
+              <textarea id="post-custom-html" class="form-control code-editor" rows="5" placeholder="Yahan apna Job HTML code paste karein (e.g. &lt;h2&gt;Vacancy Details&lt;/h2&gt;&lt;table&gt;...&lt;/table&gt;)"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="post-custom-css">Custom CSS Code (Optional &ndash; Paste Job Page CSS)</label>
+              <textarea id="post-custom-css" class="form-control code-editor" rows="4" placeholder="Yahan apna CSS code paste karein (e.g. table { width:100%; border-collapse:collapse; } td { border:1px solid #333; padding:8px; })"></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary" id="save-post-btn" style="flex:1;">Add Post to Website</button>
+              <button type="button" class="btn btn-gold" id="preview-code-btn">Preview HTML+CSS</button>
               <button type="button" class="btn btn-outline hidden" id="cancel-edit-btn">Cancel</button>
+            </div>
+
+            <div class="preview-box hidden" id="code-preview-box">
+              <div class="preview-box-header">
+                <span>Live HTML + CSS Preview</span>
+                <button type="button" class="btn btn-outline btn-sm" id="close-preview-btn">Close</button>
+              </div>
+              <iframe id="code-preview-frame" class="preview-frame" title="HTML and CSS Preview" sandbox="allow-same-origin"></iframe>
             </div>
           </form>
         </div>
@@ -235,8 +254,8 @@
               <thead>
                 <tr>
                   <th>Post Title</th>
-                  <th style="width:140px;">Category</th>
-                  <th style="width:205px;">Actions</th>
+                  <th style="width:135px;">Category</th>
+                  <th style="width:250px;">Actions</th>
                 </tr>
               </thead>
               <tbody id="posts-tbody"></tbody>
