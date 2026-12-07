@@ -1,6 +1,6 @@
 // Auto-generated catalog for Job Alert (job-alert.info)
 window.JOBALERT_DEFAULT_DATA = {
-  "updatedAt": 1796643595274,
+  "updatedAt": 1796645017679,
   "trending": [
     {
       "id": "trend-1",
@@ -894,6 +894,21 @@ window.JOBALERT_DEFAULT_DATA = {
       "label": "Latest Job",
       "page": "latestjob.html",
       "items": [
+        {
+          "id": "custom-1796645017678",
+          "slug": "neha",
+          "title": "neha",
+          "shortInfo": "",
+          "importantDates": "",
+          "applicationFee": "",
+          "vacancies": "",
+          "ageLimit": "",
+          "eligibility": "",
+          "customHtml": "cvjxcbjb",
+          "customCss": "",
+          "isCustom": true,
+          "href": "/post/neha"
+        },
         {
           "id": "custom-1796643595273",
           "slug": "sandeep",
