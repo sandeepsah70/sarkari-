@@ -83,6 +83,7 @@
   var formTitleHeader = document.getElementById("form-title-header");
   var postCatSelect = document.getElementById("post-category");
   var postTitleInput = document.getElementById("post-title");
+  var postUrlPreview = document.getElementById("post-url-preview");
   var postShortInput = document.getElementById("post-short");
   var postDatesInput = document.getElementById("post-dates");
   var postFeeInput = document.getElementById("post-fee");
@@ -259,6 +260,40 @@
     codePreviewBox.classList.add("hidden");
   });
 
+  function slugifyTitle(text) {
+    return String(text || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "post";
+  }
+
+  function makeUniqueSlug(title, excludeId) {
+    var base = slugifyTitle(title);
+    var used = new Set();
+    getFlatItems().forEach(function (entry) {
+      if (excludeId && entry.item.id === excludeId) return;
+      var s = entry.item.slug || slugifyTitle(entry.item.title || entry.item.id);
+      used.add(s);
+    });
+    var candidate = base;
+    var counter = 2;
+    while (used.has(candidate)) {
+      candidate = base + "-" + counter;
+      counter++;
+    }
+    return candidate;
+  }
+
+  function updateUrlPreview() {
+    if (!postUrlPreview) return;
+    var val = (postTitleInput.value || "").trim();
+    var slug = val ? makeUniqueSlug(val, editIdInput.value || "") : "your-job-title";
+    postUrlPreview.innerHTML = "Post URL: <code>post.html?job=" + slug + "</code>";
+  }
+
+  postTitleInput.addEventListener("input", updateUrlPreview);
+
   function resetPostForm() {
     postForm.reset();
     editIdInput.value = "";
@@ -268,6 +303,7 @@
     cancelEditBtn.classList.add("hidden");
     codePreviewBox.classList.add("hidden");
     updateCategoryFieldVisibility();
+    updateUrlPreview();
   }
 
   cancelEditBtn.addEventListener("click", resetPostForm);
@@ -482,9 +518,10 @@
       var openBtn = document.createElement("a");
       openBtn.className = "btn btn-outline btn-sm";
       openBtn.textContent = "View";
+      var itemSlug = entry.item.slug || slugifyTitle(entry.item.title || entry.item.id);
       openBtn.href = (entry.item.isCustom || entry.item.isEdited || entry.item.customHtml || entry.item.customCss)
-        ? ("post.html?cat=" + encodeURIComponent(entry.catKey) + "&id=" + encodeURIComponent(entry.item.id))
-        : (entry.item.href || ("post.html?cat=" + encodeURIComponent(entry.catKey) + "&id=" + encodeURIComponent(entry.item.id)));
+        ? ("post.html?job=" + encodeURIComponent(itemSlug))
+        : (entry.item.href || ("post.html?job=" + encodeURIComponent(itemSlug)));
 
       wrap.appendChild(upBtn);
       wrap.appendChild(downBtn);
@@ -542,6 +579,7 @@
     formTitleHeader.textContent = "Update / Edit Post";
     savePostBtn.textContent = "Save Changes";
     cancelEditBtn.classList.remove("hidden");
+    updateUrlPreview();
     postTitleInput.focus();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -571,9 +609,11 @@
 
     var editingId = editIdInput.value;
     var origCat = editOriginalCatInput.value;
+    var postSlug = makeUniqueSlug(title, editingId || "");
 
     var payload = {
       id: editingId || ("custom-" + Date.now()),
+      slug: postSlug,
       title: title,
       shortInfo: (postShortInput.value || "").trim(),
       importantDates: (postDatesInput.value || "").trim(),
@@ -595,7 +635,7 @@
       var origArr = getTargetArray(origCat);
       var existingIdx = origArr ? origArr.findIndex(function (x) { return x.id === editingId; }) : -1;
       var existingObj = existingIdx !== -1 ? origArr[existingIdx] : null;
-      payload.href = existingObj && existingObj.href ? existingObj.href : ("post.html?cat=" + encodeURIComponent(targetCat) + "&id=" + encodeURIComponent(payload.id));
+      payload.href = "post.html?job=" + encodeURIComponent(postSlug);
       payload.isCustom = existingObj ? Boolean(existingObj.isCustom) : false;
       payload.isEdited = true;
 
@@ -609,17 +649,17 @@
       saveData(siteData);
       resetPostForm();
       renderDashboard();
-      showFormAlert("Post updated successfully! Changes live website par apply ho gayi hain.", "success");
+      showFormAlert("Post updated! URL: post.html?job=" + postSlug, "success");
     } else {
       payload.isCustom = true;
-      payload.href = "post.html?cat=" + encodeURIComponent(targetCat) + "&id=" + encodeURIComponent(payload.id);
+      payload.href = "post.html?job=" + encodeURIComponent(postSlug);
       var destArr = getTargetArray(targetCat);
       if (destArr) {
         destArr.unshift(payload);
         saveData(siteData);
         resetPostForm();
         renderDashboard();
-        showFormAlert("New post added! Ab aap Home/Category page par dekh sakte hain.", "success");
+        showFormAlert("New post added! URL: post.html?job=" + postSlug, "success");
       }
     }
   });

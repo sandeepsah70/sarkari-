@@ -178,8 +178,17 @@
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var cat = params.get("cat") || "latestjob";
+      var cat = params.get("cat") || "";
       var id = params.get("id") || "";
+      var jobSlug = params.get("job") || params.get("slug") || "";
+
+      function slugifyTitle(text) {
+        return String(text || "")
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") || "post";
+      }
 
       var data = null;
       try {
@@ -192,7 +201,42 @@
       var catLabel = "Latest Job";
       var catPage = "latestjob.html";
 
-      if (cat === "trending" && Array.isArray(data.trending)) {
+      if (jobSlug) {
+        // Search across all categories, trending, and marquee by slug
+        var catKeys = Object.keys(data.categories || {});
+        for (var i = 0; i < catKeys.length && !found; i++) {
+          var k = catKeys[i];
+          var cObj = data.categories[k];
+          var hit = (cObj.items || []).find(function (x) {
+            return x.slug === jobSlug || slugifyTitle(x.title) === jobSlug || x.id === jobSlug;
+          });
+          if (hit) {
+            found = hit;
+            catLabel = cObj.label || k;
+            catPage = cObj.page || (k + ".html");
+          }
+        }
+        if (!found && Array.isArray(data.trending)) {
+          var tHit = data.trending.find(function (x) {
+            return x.slug === jobSlug || slugifyTitle(x.title) === jobSlug || x.id === jobSlug;
+          });
+          if (tHit) {
+            found = tHit;
+            catLabel = "Trending Job";
+            catPage = "/";
+          }
+        }
+        if (!found && Array.isArray(data.marquee)) {
+          var mHit = data.marquee.find(function (x) {
+            return x.slug === jobSlug || slugifyTitle(x.title) === jobSlug || x.id === jobSlug;
+          });
+          if (mHit) {
+            found = mHit;
+            catLabel = "Announcement";
+            catPage = "/";
+          }
+        }
+      } else if (cat === "trending" && Array.isArray(data.trending)) {
         found = data.trending.find(function (x) { return x.id === id; });
         catLabel = "Trending Job";
         catPage = "/";

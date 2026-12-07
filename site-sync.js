@@ -15,11 +15,20 @@
     return null;
   }
 
+  function slugifyTitle(text) {
+    return String(text || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "post";
+  }
+
   function buildItemHref(catKey, item) {
     if (item.isCustom || item.isEdited || item.customHtml || item.customCss) {
-      return "post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id);
+      var slug = item.slug || slugifyTitle(item.title || item.id);
+      return "post.html?job=" + encodeURIComponent(slug);
     }
-    return item.href || ("post.html?cat=" + encodeURIComponent(catKey) + "&id=" + encodeURIComponent(item.id));
+    return item.href || ("post.html?job=" + encodeURIComponent(item.slug || slugifyTitle(item.title || item.id)));
   }
 
   function renderCategoryList(ulElement, catKey, items) {
@@ -45,8 +54,8 @@
         wrap.className = "job-box";
         var a = document.createElement("a");
         a.className = box.colorClass || "bg-royal";
-        a.href = (box.isCustom || box.isEdited)
-          ? ("post.html?cat=trending&id=" + encodeURIComponent(box.id))
+        a.href = (box.isCustom || box.isEdited || box.customHtml || box.customCss)
+          ? ("post.html?job=" + encodeURIComponent(box.slug || slugifyTitle(box.title || box.id)))
           : (box.href || "latestjob.html");
         a.textContent = box.title || "";
         wrap.appendChild(a);
@@ -69,8 +78,8 @@
             track.appendChild(document.createTextNode(" || "));
           }
           var a = document.createElement("a");
-          a.href = (item.isCustom || item.isEdited)
-            ? ("post.html?cat=marquee&id=" + encodeURIComponent(item.id))
+          a.href = (item.isCustom || item.isEdited || item.customHtml || item.customCss)
+            ? ("post.html?job=" + encodeURIComponent(item.slug || slugifyTitle(item.title || item.id)))
             : (item.href || "latestjob.html");
           a.textContent = item.title || "";
           track.appendChild(a);
