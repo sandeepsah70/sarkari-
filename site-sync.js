@@ -15,6 +15,23 @@
     return null;
   }
 
+  function pickNewestData(remoteData) {
+    var localData = getStoredData();
+    var fallback = remoteData || window.JOBALERT_DEFAULT_DATA || null;
+    if (!localData) return fallback;
+    if (!fallback) return localData;
+
+    var localTs = Number(localData.updatedAt || 0);
+    var remoteTs = Number(fallback.updatedAt || 0);
+    if (remoteTs > localTs) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+      } catch (e) {}
+      return fallback;
+    }
+    return localData;
+  }
+
   function slugifyTitle(text) {
     return String(text || "")
       .toLowerCase()
@@ -62,7 +79,6 @@
   }
 
   function syncHomePage(data) {
-    // 1. Sync Trending 8-box grid
     var jobGrid = document.querySelector(".job-grid");
     if (jobGrid && Array.isArray(data.trending)) {
       jobGrid.innerHTML = "";
@@ -80,7 +96,6 @@
       });
     }
 
-    // 2. Sync Marquee rows
     var marqueeTracks = document.querySelectorAll(".marquee-section .marquee-track");
     if (marqueeTracks.length > 0 && Array.isArray(data.marquee)) {
       marqueeTracks.forEach(function (track, idx) {
@@ -88,8 +103,8 @@
         var rowItems = data.marquee.filter(function (m) {
           return Number(m.row) === rowNum;
         });
-        if (rowItems.length === 0) return;
         track.innerHTML = "";
+        if (rowItems.length === 0) return;
         rowItems.forEach(function (item, itemIdx) {
           if (itemIdx > 0) {
             track.appendChild(document.createTextNode(" || "));
@@ -104,7 +119,6 @@
       });
     }
 
-    // 3. Sync Category Cards
     var cards = document.querySelectorAll(".category-card");
     cards.forEach(function (card) {
       var headerLink = card.querySelector(".category-card-header a");
@@ -126,6 +140,17 @@
     }
   }
 
+  function applyData(data) {
+    if (!data) return;
+    var path = window.location.pathname || "";
+    var fileName = path.split("/").pop() || "index.html";
+    if (fileName === "" || fileName === "index.html") {
+      syncHomePage(data);
+    } else {
+      syncCategoryPage(data, fileName);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     if (window.location.protocol.indexOf("http") === 0 && window.location.pathname === "/index.html") {
       try {
@@ -133,15 +158,21 @@
       } catch (e) {}
     }
 
-    var data = getStoredData();
-    if (!data) return;
+    var current = pickNewestData(null);
+    if (current) applyData(current);
 
-    var path = window.location.pathname || "";
-    var fileName = path.split("/").pop() || "index.html";
-    if (fileName === "" || fileName === "index.html") {
-      syncHomePage(data);
-    } else {
-      syncCategoryPage(data, fileName);
+    // Fetch fresh live site-data.json from server so Phone & all browsers see newly published GitHub updates immediately
+    if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
+      fetch("/site-data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (remoteData) {
+          if (!remoteData || !remoteData.categories) return;
+          var winner = pickNewestData(remoteData);
+          if (winner) applyData(winner);
+        })
+        .catch(function () {});
     }
   });
 })();

@@ -81,6 +81,42 @@
       </div>
     </div>
 
+    <!-- GitHub Live Publish (Syncs to Phone & All Visitors) -->
+    <section class="panel-card" style="margin-bottom:20px;">
+      <div class="panel-card-header">
+        <span>GitHub Live Publish (Phone &amp; All Devices Sync)</span>
+        <button type="button" class="btn btn-gold btn-sm" id="publish-now-btn">Publish All to Live Site Now</button>
+      </div>
+      <div class="panel-card-body">
+        <div class="alert alert-info" id="gh-status">
+          <strong>Important:</strong> Bina GitHub Token ke naya post sirf isi browser (PC) me dikhta hai. Apna GitHub Token ek baar save karein — uske baad har naya post/edit/delete <strong>automatically GitHub par publish hoga aur Phone + sabhi devices par show hoga!</strong>
+        </div>
+        <form id="gh-config-form" class="form-grid-2">
+          <div class="form-group">
+            <label for="gh-repo">GitHub Repository</label>
+            <input type="text" id="gh-repo" class="form-control" value="sandeepsah70/sarkari-" required>
+          </div>
+          <div class="form-group">
+            <label for="gh-branch">Branch</label>
+            <input type="text" id="gh-branch" class="form-control" value="main" required>
+          </div>
+          <div class="form-group">
+            <label for="gh-token">GitHub Personal Access Token (Sirf aapke browser me save rahega)</label>
+            <input type="password" id="gh-token" class="form-control" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end; gap:10px;">
+            <label style="display:flex; align-items:center; gap:6px; margin-bottom:10px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="gh-auto-publish" checked> Auto-Publish on Add / Edit / Remove
+            </label>
+          </div>
+          <div style="grid-column: 1 / -1; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm">Save GitHub Settings</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gh-clear-token-btn">Clear Token</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <!-- Change Password Panel (Collapsible) -->
     <section class="panel-card password-panel hidden" id="password-panel" style="margin-bottom:20px;">
       <div class="panel-card-header">
@@ -232,10 +268,23 @@
 
       <!-- Manage Existing Posts -->
       <section class="panel-card">
-        <div class="panel-card-header">
-          <span>Manage Existing Posts (Update / Remove)</span>
+        <div class="panel-card-header" style="flex-wrap:wrap; gap:8px;">
+          <span>Manage Posts, Top 8 Boxes &amp; Marquee</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm quick-add-btn" data-cat="trending">+ Add Top Box</button>
+            <button type="button" class="btn btn-gold btn-sm quick-add-btn" data-cat="marquee">+ Add Marquee</button>
+            <button type="button" class="btn btn-outline btn-sm quick-add-btn" data-cat="latestjob">+ Add Latest Job</button>
+          </div>
         </div>
         <div class="panel-card-body">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;" id="quick-filter-pills">
+            <button type="button" class="btn btn-primary btn-sm filter-pill" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline btn-sm filter-pill" data-filter="trending">Top 8 Boxes</button>
+            <button type="button" class="btn btn-outline btn-sm filter-pill" data-filter="marquee">Marquee Ticker</button>
+            <button type="button" class="btn btn-outline btn-sm filter-pill" data-filter="latestjob">Latest Job</button>
+            <button type="button" class="btn btn-outline btn-sm filter-pill" data-filter="result">Result</button>
+            <button type="button" class="btn btn-outline btn-sm filter-pill" data-filter="admitcard">Admit Card</button>
+          </div>
           <div class="toolbar-row">
             <select id="filter-category" class="form-control">
               <option value="all">All Categories</option>
@@ -318,7 +367,7 @@
     </div>
   </main>
 
-  <script src="site-data.js?v=3"></script>
-  <script src="admin.js?v=3"></script>
+  <script src="site-data.js?v=4"></script>
+  <script src="admin.js?v=4"></script>
 </body>
 </html>

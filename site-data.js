@@ -1,5 +1,6 @@
-// Auto-generated default catalog for Job Alert (job-alert.info)
+// Auto-generated catalog for Job Alert (job-alert.info)
 window.JOBALERT_DEFAULT_DATA = {
+    "updatedAt":  1796640454505,
     "trending":  [
                      {
                          "id":  "trend-1",

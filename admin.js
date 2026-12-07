@@ -5,6 +5,7 @@
   var AUTH_KEY = "jobalert_admin_creds_v1";
   var SESSION_KEY = "jobalert_admin_logged_in";
   var SUBSCRIBERS_KEY = "jobalert_email_subscribers_v1";
+  var GH_KEY = "jobalert_gh_config_v1";
 
   var DEFAULT_CREDS = {
     username: "admin",
@@ -67,23 +68,33 @@
   }
 
   function loadData() {
+    var localParsed = null;
     try {
       var raw = localStorage.getItem(DATA_KEY);
       if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.categories) {
-          migrateDataUrls(parsed);
-          saveData(parsed);
-          return parsed;
-        }
+        localParsed = JSON.parse(raw);
       }
     } catch (e) {}
+
     var def = cloneDefaultData();
-    saveData(def);
+    if (localParsed && localParsed.categories) {
+      var localTs = Number(localParsed.updatedAt || 0);
+      var defTs = Number(def.updatedAt || 0);
+      if (defTs > localTs) {
+        migrateDataUrls(def);
+        localStorage.setItem(DATA_KEY, JSON.stringify(def));
+        return def;
+      }
+      migrateDataUrls(localParsed);
+      localStorage.setItem(DATA_KEY, JSON.stringify(localParsed));
+      return localParsed;
+    }
+    localStorage.setItem(DATA_KEY, JSON.stringify(def));
     return def;
   }
 
   function saveData(data) {
+    data.updatedAt = Date.now();
     localStorage.setItem(DATA_KEY, JSON.stringify(data));
   }
 
@@ -584,6 +595,7 @@
     arr[next] = tmp;
     saveData(siteData);
     renderDashboard();
+    autoPublishIfEnabled("Reorder " + catKey);
   }
 
   function startEdit(catKey, item) {
@@ -623,11 +635,13 @@
     if (!arr) return;
     var idx = arr.findIndex(function (x) { return x.id === id; });
     if (idx !== -1) {
+      var removedItem = arr[idx];
       arr.splice(idx, 1);
       saveData(siteData);
       if (editIdInput.value === id) resetPostForm();
       renderDashboard();
       showFormAlert("Post removed successfully!", "success");
+      autoPublishIfEnabled("Remove " + (removedItem.slug || id), null, removedItem && removedItem.isCustom ? removedItem.slug : null);
     }
   }
 
@@ -683,6 +697,7 @@
       resetPostForm();
       renderDashboard();
       showFormAlert("Post updated! URL: /post/" + postSlug, "success");
+      autoPublishIfEnabled("Update " + postSlug, { catKey: targetCat, item: payload });
     } else {
       payload.isCustom = true;
       payload.href = makeCleanPostHref(postSlug);
@@ -693,6 +708,7 @@
         resetPostForm();
         renderDashboard();
         showFormAlert("New post added! URL: /post/" + postSlug, "success");
+        autoPublishIfEnabled("Add " + postSlug, { catKey: targetCat, item: payload });
       }
     }
   });
@@ -777,6 +793,296 @@
     renderDashboard();
     showFormAlert("Default data restored.", "success");
   });
+
+  // =========================================================
+  // GITHUB LIVE PUBLISH & QUICK TOP-BOX / MARQUEE CONTROLS
+  // =========================================================
+  var ghForm = document.getElementById("gh-config-form");
+  var ghRepoInput = document.getElementById("gh-repo");
+  var ghBranchInput = document.getElementById("gh-branch");
+  var ghTokenInput = document.getElementById("gh-token");
+  var ghAutoCheck = document.getElementById("gh-auto-publish");
+  var ghClearTokenBtn = document.getElementById("gh-clear-token-btn");
+  var publishNowBtn = document.getElementById("publish-now-btn");
+  var ghStatusBox = document.getElementById("gh-status");
+
+  function getGhConfig() {
+    try {
+      var cfg = JSON.parse(localStorage.getItem(GH_KEY) || "null");
+      if (cfg && cfg.repo) return cfg;
+    } catch (e) {}
+    return { repo: "sandeepsah70/sarkari-", branch: "main", token: "", autoPublish: true };
+  }
+
+  function saveGhConfig(cfg) {
+    localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+  }
+
+  function setGhStatus(htmlMsg, kind) {
+    if (!ghStatusBox) return;
+    ghStatusBox.innerHTML = htmlMsg;
+    ghStatusBox.className = "alert " + (kind === "error" ? "alert-error" : kind === "success" ? "alert-success" : "alert-info");
+  }
+
+  function initGhControls() {
+    var cfg = getGhConfig();
+    if (ghRepoInput) ghRepoInput.value = cfg.repo || "sandeepsah70/sarkari-";
+    if (ghBranchInput) ghBranchInput.value = cfg.branch || "main";
+    if (ghTokenInput) ghTokenInput.value = cfg.token || "";
+    if (ghAutoCheck) ghAutoCheck.checked = cfg.autoPublish !== false;
+    if (cfg.token) {
+      setGhStatus("<strong>GitHub Connected:</strong> Auto-Publish ON hai. Jo bhi post aap add/edit/remove karenge woh Phone aur sabhi devices par ~30–60 sec me live ho jayega!", "success");
+    }
+  }
+
+  function toBase64Utf8(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin);
+  }
+
+  function escapeHtmlText(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildStaticPostHtml(catKey, item) {
+    var catLabel = (siteData.categories[catKey] && siteData.categories[catKey].label) ||
+      (catKey === "trending" ? "Trending Job" : catKey === "marquee" ? "Announcement" : "Latest Job");
+    var catPage = (siteData.categories[catKey] && "/" + (siteData.categories[catKey].page || (catKey + ".html"))) || "/";
+    var titleEsc = escapeHtmlText(item.title || "Job Post");
+    var catEsc = escapeHtmlText(catLabel);
+
+    var parsed = extractHtmlAndCss(item.customHtml || "", item.customCss || "");
+    var customStyleTag = parsed.css ? ("\n  <style>\n" + parsed.css + "\n  </style>") : "";
+
+    var bodyInner = "";
+    if (parsed.html) {
+      bodyInner = (item.shortInfo && item.shortInfo.trim()
+        ? "<p><strong>Short Information :</strong> " + escapeHtmlText(item.shortInfo) + "</p>\n"
+        : "") +
+        '<div class="custom-html-render">\n' + parsed.html + "\n</div>";
+    } else {
+      var datesLis = (item.importantDates || "Notification Released: 2026\nApplication Status: Active")
+        .split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean)
+        .map(function (s) { return "<li>" + escapeHtmlText(s) + "</li>"; }).join("");
+      var feeLis = (item.applicationFee || "General / OBC / EWS: As per Official Notice\nSC / ST / Female: As per Govt. Rules")
+        .split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean)
+        .map(function (s) { return "<li>" + escapeHtmlText(s) + "</li>"; }).join("");
+      var shortDesc = item.shortInfo && item.shortInfo.trim()
+        ? escapeHtmlText(item.shortInfo)
+        : ("Candidates looking for " + titleEsc + " can check the complete summary below on job-alert.info.");
+
+      bodyInner =
+        '<p><strong>Short Information :</strong> ' + shortDesc + '</p>' +
+        '<table class="post-summary-table"><thead><tr><th colspan="2">Job Alert &ndash; One-Page Summary</th></tr></thead><tbody>' +
+        '<tr><td style="width:50%;"><span class="subhead-green">Important Dates</span><ul>' + datesLis + '</ul></td>' +
+        '<td style="width:50%;"><span class="subhead-pink">Application Fee</span><ul>' + feeLis + '</ul></td></tr>' +
+        '<tr><td colspan="2"><span class="subhead-green">Vacancy, Age Limit &amp; Eligibility Details</span><ul>' +
+        '<li><strong>Total Vacancies:</strong> ' + escapeHtmlText(item.vacancies || "Various Posts") + '</li>' +
+        '<li><strong>Age Limit:</strong> ' + escapeHtmlText(item.ageLimit || "As per Official Notification") + '</li>' +
+        '<li><strong>Eligibility:</strong> ' + escapeHtmlText(item.eligibility || "As per Official Notification") + '</li>' +
+        '</ul></td></tr></tbody></table>';
+    }
+
+    return '<!DOCTYPE html>\n<html lang="en-US">\n<head>\n' +
+      '  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '  <title>' + titleEsc + ' | job-alert.info</title>\n' +
+      '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
+      '  <link rel="stylesheet" href="/style.css">' + customStyleTag + '\n</head>\n<body>\n' +
+      '  <a class="skip-link" href="#content">Skip to content</a>\n' +
+      '  <header class="site-header" id="masthead"><div class="inside-header"><div class="site-branding">' +
+      '<p class="main-title"><a href="/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
+      '</div></div></header>\n' +
+      '  <nav class="main-navigation" id="site-navigation"><input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">' +
+      '<label for="nav-toggle" class="menu-toggle-label">Menu</label><div class="inside-navigation"><div class="main-nav"><ul>' +
+      '<li><a href="/">Home</a></li><li><a href="/latestjob.html">Latest job</a></li><li><a href="/admitcard.html">Admit Card</a></li>' +
+      '<li><a href="/result.html">Results</a></li><li><a href="/admission.html">Admission</a></li><li><a href="/up-scholarship.html">UP Scholarship</a></li>' +
+      '<li><a href="/syllabus.html">Syllabus</a></li><li class="has-children"><a href="/about.html">More <span class="dropdown-arrow">&#9660;</span></a>' +
+      '<ul class="sub-menu"><li><a href="/about.html">About Us</a></li><li><a href="/terms.html">Terms And Conditions</a></li>' +
+      '<li><a href="/admin.html">Admin Panel</a></li><li><a href="/contact.html">Contact Us</a></li></ul></li></ul></div></div></nav>\n' +
+      '  <main class="site-content" id="content">\n' +
+      '    <div class="breadcrumb"><a href="/">Home</a> &raquo; <a href="' + catPage + '">' + catEsc + '</a> &raquo; ' + titleEsc + '</div>\n' +
+      '    <article class="post-detail-box">\n' +
+      '      <h1 class="post-detail-title">' + titleEsc + '</h1>\n' +
+      '      <p class="post-meta-row">Post Category: ' + catEsc + ' | Official Portal: job-alert.info</p>\n' +
+      '      ' + bodyInner + '\n' +
+      '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="/">Home</a></div>\n' +
+      '    </article>\n  </main>\n' +
+      '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="/">job-alert.info</a> | Official Website of Job Alert.</div></footer>\n' +
+      '  <script src="/exit-popup.js?v=4"></script>\n</body>\n</html>\n';
+  }
+
+  async function ghGetSha(repo, branch, filePath, token) {
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + filePath + "?ref=" + encodeURIComponent(branch);
+    var res = await fetch(url, {
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error("GitHub read failed (" + res.status + ") for " + filePath);
+    var json = await res.json();
+    return json.sha || null;
+  }
+
+  async function ghPutFile(repo, branch, filePath, contentStr, message, token) {
+    var sha = await ghGetSha(repo, branch, filePath, token);
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + filePath;
+    var body = {
+      message: message,
+      content: toBase64Utf8(contentStr),
+      branch: branch
+    };
+    if (sha) body.sha = sha;
+    var res = await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      var errTxt = await res.text();
+      throw new Error("GitHub publish failed (" + res.status + "): " + errTxt);
+    }
+  }
+
+  async function ghDeleteFile(repo, branch, filePath, message, token) {
+    var sha = await ghGetSha(repo, branch, filePath, token);
+    if (!sha) return;
+    var url = "https://api.github.com/repos/" + repo + "/contents/" + filePath;
+    await fetch(url, {
+      method: "DELETE",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message, sha: sha, branch: branch })
+    });
+  }
+
+  async function publishToGitHub(commitMsg, postPayload, slugToDelete) {
+    var cfg = getGhConfig();
+    if (!cfg.token) {
+      setGhStatus("<strong>Saved Locally Only:</strong> Phone par live dikhane ke liye upar apna GitHub Token daal kar Save karein.", "error");
+      return;
+    }
+    setGhStatus("Publishing to GitHub... Please wait 2–4 seconds.", "info");
+    try {
+      if (postPayload && postPayload.item) {
+        var slug = postPayload.item.slug || slugifyTitle(postPayload.item.title || postPayload.item.id);
+        var htmlDoc = buildStaticPostHtml(postPayload.catKey, postPayload.item);
+        await ghPutFile(cfg.repo, cfg.branch, "post/" + slug + ".html", htmlDoc, commitMsg, cfg.token);
+      } else if (slugToDelete) {
+        await ghDeleteFile(cfg.repo, cfg.branch, "post/" + slugToDelete + ".html", commitMsg, cfg.token);
+      }
+
+      var jsonStr = JSON.stringify(siteData, null, 2);
+      var jsStr = "// Auto-generated catalog for Job Alert (job-alert.info)\nwindow.JOBALERT_DEFAULT_DATA = " + jsonStr + ";\n";
+      await ghPutFile(cfg.repo, cfg.branch, "site-data.json", jsonStr, commitMsg, cfg.token);
+      await ghPutFile(cfg.repo, cfg.branch, "site-data.js", jsStr, commitMsg, cfg.token);
+
+      setGhStatus("<strong>Published Live to GitHub!</strong> ~30–60 sec me Phone aur sabhi devices par <code>job-alert.info</code> par update dikhne lagega.", "success");
+    } catch (err) {
+      setGhStatus("<strong>GitHub Publish Error:</strong> " + escapeHtmlText(err.message || err), "error");
+    }
+  }
+
+  function autoPublishIfEnabled(commitMsg, postPayload, slugToDelete) {
+    var cfg = getGhConfig();
+    if (cfg.token && cfg.autoPublish !== false) {
+      publishToGitHub(commitMsg, postPayload, slugToDelete);
+    }
+  }
+
+  if (ghForm) {
+    ghForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var cfg = {
+        repo: (ghRepoInput.value || "sandeepsah70/sarkari-").trim(),
+        branch: (ghBranchInput.value || "main").trim(),
+        token: (ghTokenInput.value || "").trim(),
+        autoPublish: ghAutoCheck ? ghAutoCheck.checked : true
+      };
+      saveGhConfig(cfg);
+      if (cfg.token) {
+        setGhStatus("<strong>GitHub Settings Saved!</strong> Ab aap \"Publish All to Live Site Now\" dabayein ya koi bhi post add/edit karein.", "success");
+      } else {
+        setGhStatus("<strong>Token Empty:</strong> Live publish karne ke liye GitHub Token enter karein.", "error");
+      }
+    });
+  }
+
+  if (ghClearTokenBtn) {
+    ghClearTokenBtn.addEventListener("click", function () {
+      var cfg = getGhConfig();
+      cfg.token = "";
+      saveGhConfig(cfg);
+      if (ghTokenInput) ghTokenInput.value = "";
+      setGhStatus("GitHub Token browser se clear kar diya gaya.", "info");
+    });
+  }
+
+  if (publishNowBtn) {
+    publishNowBtn.addEventListener("click", async function () {
+      var cfg = getGhConfig();
+      if (!cfg.token) {
+        setGhStatus("<strong>Pehle GitHub Token enter karke Save karein!</strong>", "error");
+        if (ghTokenInput) ghTokenInput.focus();
+        return;
+      }
+      setGhStatus("Publishing all custom posts & live catalog to GitHub...", "info");
+      try {
+        var flat = getFlatItems().filter(function (e) {
+          return e.item.isCustom || e.item.isEdited;
+        });
+        for (var i = 0; i < flat.length; i++) {
+          var slug = flat[i].item.slug || slugifyTitle(flat[i].item.title || flat[i].item.id);
+          var htmlDoc = buildStaticPostHtml(flat[i].catKey, flat[i].item);
+          await ghPutFile(cfg.repo, cfg.branch, "post/" + slug + ".html", htmlDoc, "Publish " + slug, cfg.token);
+        }
+        await publishToGitHub("Sync live site catalog from Admin Panel", null, null);
+      } catch (err) {
+        setGhStatus("<strong>Publish Error:</strong> " + escapeHtmlText(err.message || err), "error");
+      }
+    });
+  }
+
+  // Quick-Add buttons (+ Add Top Box, + Add Marquee, + Add Latest Job)
+  document.querySelectorAll(".quick-add-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cat = btn.getAttribute("data-cat") || "latestjob";
+      resetPostForm();
+      postCatSelect.value = cat;
+      updateCategoryFieldVisibility();
+      filterCategory.value = cat;
+      renderTable();
+      postTitleInput.focus();
+      postForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // Quick-Filter pills (All, Top 8 Boxes, Marquee Ticker, etc.)
+  document.querySelectorAll(".filter-pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var f = pill.getAttribute("data-filter") || "all";
+      filterCategory.value = f;
+      document.querySelectorAll(".filter-pill").forEach(function (p) {
+        p.className = (p === pill) ? "btn btn-primary btn-sm filter-pill" : "btn btn-outline btn-sm filter-pill";
+      });
+      renderTable();
+    });
+  });
+
+  initGhControls();
 
   // Boot
   setLoggedInUI(sessionStorage.getItem(SESSION_KEY) === "1");

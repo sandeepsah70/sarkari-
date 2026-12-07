@@ -175,7 +175,7 @@
     </div>
   </footer>
 
-  <script src="/site-data.js?v=3"></script>
+  <script src="/site-data.js?v=4"></script>
   <script>
     (function () {
       function slugifyTitle(text) {
@@ -191,20 +191,10 @@
       var params = new URLSearchParams(window.location.search);
       var jobSlug = params.get("job") || params.get("slug") || rawSeg;
 
-      var data = null;
-      try {
-        var raw = localStorage.getItem("jobalert_site_data_v1");
-        if (raw) data = JSON.parse(raw);
-      } catch (e) {}
-      if (!data) data = window.JOBALERT_DEFAULT_DATA || { categories: {}, trending: [], marquee: [] };
-
-      var found = null;
-      var catLabel = "Latest Job";
-      var catPage = "/latestjob.html";
-
-      if (jobSlug) {
+      function findPost(data) {
+        if (!data || !jobSlug) return null;
         var catKeys = Object.keys(data.categories || {});
-        for (var i = 0; i < catKeys.length && !found; i++) {
+        for (var i = 0; i < catKeys.length; i++) {
           var k = catKeys[i];
           var cObj = data.categories[k];
           var hit = (cObj.items || []).find(function (x) {
@@ -212,118 +202,146 @@
               (x.href && x.href.replace(/^.*\/|\.html$/gi, "") === jobSlug);
           });
           if (hit) {
-            found = hit;
-            catLabel = cObj.label || k;
-            catPage = "/" + (cObj.page || (k + ".html")).replace(/^\//, "");
+            return {
+              found: hit,
+              catLabel: cObj.label || k,
+              catPage: "/" + (cObj.page || (k + ".html")).replace(/^\//, "")
+            };
           }
         }
-        if (!found && Array.isArray(data.trending)) {
+        if (Array.isArray(data.trending)) {
           var tHit = data.trending.find(function (x) {
             return x.slug === jobSlug || slugifyTitle(x.title) === jobSlug || x.id === jobSlug;
           });
-          if (tHit) {
-            found = tHit;
-            catLabel = "Trending Job";
-            catPage = "/";
-          }
+          if (tHit) return { found: tHit, catLabel: "Trending Job", catPage: "/" };
         }
-        if (!found && Array.isArray(data.marquee)) {
+        if (Array.isArray(data.marquee)) {
           var mHit = data.marquee.find(function (x) {
             return x.slug === jobSlug || slugifyTitle(x.title) === jobSlug || x.id === jobSlug;
           });
-          if (mHit) {
-            found = mHit;
-            catLabel = "Announcement";
-            catPage = "/";
-          }
+          if (mHit) return { found: mHit, catLabel: "Announcement", catPage: "/" };
         }
+        return null;
       }
 
-      if (!found) {
+      function renderPost(res) {
+        var found = res.found;
+        var catLabel = res.catLabel;
+        var catPage = res.catPage;
+
+        document.title = found.title + " | job-alert.info";
+        document.getElementById("crumb-cat-link").textContent = catLabel;
+        document.getElementById("crumb-cat-link").href = catPage;
+        document.getElementById("crumb-title").textContent = found.title;
+        document.getElementById("post-title").textContent = found.title;
+        document.getElementById("post-meta").textContent = "Post Category: " + catLabel + " | Official Portal: job-alert.info";
+
+        var shortInfoEl = document.getElementById("post-short-info");
+        shortInfoEl.innerHTML = "";
+        var strongEl = document.createElement("strong");
+        strongEl.textContent = "Short Information : ";
+        shortInfoEl.appendChild(strongEl);
+        shortInfoEl.appendChild(document.createTextNode(
+          found.shortInfo && found.shortInfo.trim()
+            ? found.shortInfo
+            : ("Candidates looking for " + found.title + " can check the complete summary below including important dates, application fee, age limit, and eligibility details on job-alert.info.")
+        ));
+
+        var customContainer = document.getElementById("custom-html-render");
+        var defaultWrap = document.getElementById("default-summary-wrap");
+        var hasCustomCode = Boolean((found.customHtml && found.customHtml.trim()) || (found.customCss && found.customCss.trim()));
+
+        if (hasCustomCode) {
+          var rawHtml = (found.customHtml || "").replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
+          var rawCss = (found.customCss || "").replace(/<\/?style[^>]*>/gi, "").trim();
+          var inlineStyles = [];
+
+          rawHtml = rawHtml.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, function (_m, inner) {
+            if (inner && inner.trim()) inlineStyles.push(inner.trim());
+            return "";
+          });
+
+          var bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+          if (bodyMatch) rawHtml = bodyMatch[1];
+
+          var combinedCss = inlineStyles.concat(rawCss ? [rawCss] : []).join("\n").trim();
+          if (combinedCss) {
+            var styleEl = document.createElement("style");
+            styleEl.id = "custom-post-css";
+            styleEl.textContent = combinedCss;
+            document.head.appendChild(styleEl);
+          }
+
+          if (rawHtml.trim()) {
+            customContainer.innerHTML = rawHtml;
+            customContainer.style.display = "block";
+            defaultWrap.style.display = "none";
+            if (!found.shortInfo || !found.shortInfo.trim()) {
+              shortInfoEl.style.display = "none";
+            }
+          }
+        }
+
+        function fillLines(ulId, text, fallback) {
+          var ul = document.getElementById(ulId);
+          ul.innerHTML = "";
+          var lines = (text || fallback).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            li.textContent = line;
+            ul.appendChild(li);
+          });
+        }
+
+        fillLines("dates-list", found.importantDates, "Notification Released: 2026\nApplication Status: Active");
+        fillLines("fee-list", found.applicationFee, "General / OBC / EWS: As per Official Notice\nSC / ST / Female: As per Govt. Rules");
+
+        document.getElementById("post-vacancies").textContent = found.vacancies || "Various Posts";
+        document.getElementById("post-age").textContent = found.ageLimit || "As per Department Rules";
+        document.getElementById("post-eligibility").textContent = found.eligibility || "As per Official Notification";
+
+        document.getElementById("more-cat-btn").href = catPage;
+        document.getElementById("more-cat-btn").textContent = "Open " + catLabel + " Page";
+        document.getElementById("back-cat-btn").href = catPage;
+        document.getElementById("back-cat-btn").textContent = "\u2190 Back to " + catLabel;
+      }
+
+      function showNotFound() {
         document.title = "Page Not Found | job-alert.info";
         document.getElementById("post-title").textContent = "Page Not Found";
         document.getElementById("post-meta").textContent = "Official Portal: job-alert.info";
         document.getElementById("post-short-info").innerHTML =
-          "<strong>Info :</strong> Yeh post page nahi mila. Agar aapne yeh post kisi doosre browser se add kiya tha, toh Admin Panel se iska <code>.html</code> file download karke GitHub <code>posts/</code> folder me upload karein.";
+          "<strong>Info :</strong> Yeh post page nahi mila. Admin Panel me <strong>GitHub Live Publish</strong> enable karke publish karein taaki yeh post Phone aur sabhi devices par open ho.";
         document.getElementById("default-summary-wrap").style.display = "none";
+      }
+
+      var localData = null;
+      try {
+        var raw = localStorage.getItem("jobalert_site_data_v1");
+        if (raw) localData = JSON.parse(raw);
+      } catch (e) {}
+
+      var initialHit = findPost(localData) || findPost(window.JOBALERT_DEFAULT_DATA);
+      if (initialHit) {
+        renderPost(initialHit);
         return;
       }
 
-      document.title = found.title + " | job-alert.info";
-      document.getElementById("crumb-cat-link").textContent = catLabel;
-      document.getElementById("crumb-cat-link").href = catPage;
-      document.getElementById("crumb-title").textContent = found.title;
-      document.getElementById("post-title").textContent = found.title;
-      document.getElementById("post-meta").textContent = "Post Category: " + catLabel + " | Official Portal: job-alert.info";
-
-      var shortInfoEl = document.getElementById("post-short-info");
-      shortInfoEl.innerHTML = "";
-      var strongEl = document.createElement("strong");
-      strongEl.textContent = "Short Information : ";
-      shortInfoEl.appendChild(strongEl);
-      shortInfoEl.appendChild(document.createTextNode(
-        found.shortInfo && found.shortInfo.trim()
-          ? found.shortInfo
-          : ("Candidates looking for " + found.title + " can check the complete summary below including important dates, application fee, age limit, and eligibility details on job-alert.info.")
-      ));
-
-      var customContainer = document.getElementById("custom-html-render");
-      var defaultWrap = document.getElementById("default-summary-wrap");
-      var hasCustomCode = Boolean((found.customHtml && found.customHtml.trim()) || (found.customCss && found.customCss.trim()));
-
-      if (hasCustomCode) {
-        var rawHtml = (found.customHtml || "").replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
-        var rawCss = (found.customCss || "").replace(/<\/?style[^>]*>/gi, "").trim();
-        var inlineStyles = [];
-
-        rawHtml = rawHtml.replace(/<style[^>]*>([\s\S]*?)<\/style>/gi, function (_m, inner) {
-          if (inner && inner.trim()) inlineStyles.push(inner.trim());
-          return "";
-        });
-
-        var bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-        if (bodyMatch) rawHtml = bodyMatch[1];
-
-        var combinedCss = inlineStyles.concat(rawCss ? [rawCss] : []).join("\n").trim();
-        if (combinedCss) {
-          var styleEl = document.createElement("style");
-          styleEl.id = "custom-post-css";
-          styleEl.textContent = combinedCss;
-          document.head.appendChild(styleEl);
-        }
-
-        if (rawHtml.trim()) {
-          customContainer.innerHTML = rawHtml;
-          customContainer.style.display = "block";
-          defaultWrap.style.display = "none";
-          if (!found.shortInfo || !found.shortInfo.trim()) {
-            shortInfoEl.style.display = "none";
-          }
-        }
+      if (window.fetch) {
+        fetch("/site-data.js?v=4on?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (remoteData) {
+            var hit = findPost(remoteData);
+            if (hit) {
+              renderPost(hit);
+            } else {
+              showNotFound();
+            }
+          })
+          .catch(showNotFound);
+      } else {
+        showNotFound();
       }
-
-      function fillLines(ulId, text, fallback) {
-        var ul = document.getElementById(ulId);
-        ul.innerHTML = "";
-        var lines = (text || fallback).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-        lines.forEach(function (line) {
-          var li = document.createElement("li");
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-      }
-
-      fillLines("dates-list", found.importantDates, "Notification Released: 2026\nApplication Status: Active");
-      fillLines("fee-list", found.applicationFee, "General / OBC / EWS: As per Official Notice\nSC / ST / Female: As per Govt. Rules");
-
-      document.getElementById("post-vacancies").textContent = found.vacancies || "Various Posts";
-      document.getElementById("post-age").textContent = found.ageLimit || "As per Department Rules";
-      document.getElementById("post-eligibility").textContent = found.eligibility || "As per Official Notification";
-
-      document.getElementById("more-cat-btn").href = catPage;
-      document.getElementById("more-cat-btn").textContent = "Open " + catLabel + " Page";
-      document.getElementById("back-cat-btn").href = catPage;
-      document.getElementById("back-cat-btn").textContent = "\u2190 Back to " + catLabel;
     })();
   </script>
   <script src="/exit-popup.js?v=4"></script>
