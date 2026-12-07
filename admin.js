@@ -94,7 +94,8 @@
   }
 
   function saveData(data) {
-    data.updatedAt = Date.now();
+    var prev = Number(data.updatedAt || 0);
+    data.updatedAt = Math.max(Date.now(), prev + 1);
     localStorage.setItem(DATA_KEY, JSON.stringify(data));
   }
 
@@ -846,6 +847,8 @@
     if (ghAutoCheck) ghAutoCheck.checked = cfg.autoPublish !== false;
     if (cfg.token) {
       setGhStatus("<strong>GitHub Connected:</strong> Auto-Publish ON hai. Jo bhi post aap add/edit/remove karenge woh Phone aur sabhi devices par ~30–60 sec me live ho jayega!", "success");
+    } else {
+      setGhStatus("<strong>PHONE SYNC OFF (Token Missing):</strong> Abhi naye posts sirf isi PC me save ho rahe hain, Phone par nahi dikhenge! Phone par live dikhane ke liye neeche <strong>GitHub Personal Access Token</strong> paste karke <strong>Save GitHub Settings</strong> par click karein.", "error");
     }
   }
 
