@@ -3,18 +3,19 @@
    ========================================================= */
 
 :root {
-  --brand-red: #ab183d;
-  --brand-red-dark: #88122f;
-  --border-gold: #faaf47;
-  --nav-bg: #000000;
-  --link-blue: #0000ee;
-  --link-visited: #551a8b;
-  --link-hover: #ff0000;
-  --heading-blue: #000dff;
-  --headline-red: #eb0505;
-  --footer-bg: #0f172a;
-  --text-dark: #212121;
-  --bg-page: #fefefe;
+  --brand-primary: #0369a1;
+  --brand-light: #e0f2fe;
+  --brand-lighter: #f0f9ff;
+  --border-accent: #93c5fd;
+  --nav-bg: #f1f5f9;
+  --link-blue: #1d4ed8;
+  --link-visited: #6d28d9;
+  --link-hover: #0369a1;
+  --heading-blue: #1e40af;
+  --headline-accent: #0f766e;
+  --footer-bg: #eef4fa;
+  --text-dark: #1e293b;
+  --bg-page: #f8fafc;
   --container-width: 1080px;
 }
 
@@ -47,13 +48,13 @@ img {
 }
 
 a {
-  color: #0c1cae;
+  color: var(--link-blue);
   transition: color 0.15s ease;
 }
 
 a:hover,
 a:focus {
-  color: var(--brand-red);
+  color: var(--brand-primary);
 }
 
 .container {
@@ -96,7 +97,8 @@ a:focus {
    HEADER
    ========================================================= */
 .site-header {
-  background-color: var(--brand-red);
+  background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 100%);
+  border-bottom: 3px solid #7dd3fc;
   max-width: var(--container-width);
   margin: 0 auto;
   width: 100%;
@@ -107,8 +109,8 @@ a:focus {
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 28px 20px;
-  min-height: 130px;
+  padding: 26px 20px;
+  min-height: 124px;
 }
 
 .site-branding {
@@ -119,25 +121,25 @@ a:focus {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 40px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
 }
 
 .main-title a {
-  color: #ffffff;
+  color: #0c4a6e;
   text-decoration: none;
 }
 
 .main-title a:hover {
-  color: #ffffff;
+  color: #0369a1;
 }
 
 .site-description {
   margin: 4px 0 0;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0284c7;
   letter-spacing: 0.5px;
 }
 
@@ -146,6 +148,7 @@ a:focus {
    ========================================================= */
 .main-navigation {
   background-color: var(--nav-bg);
+  border-bottom: 1px solid #cbd5e1;
   max-width: var(--container-width);
   margin: 0 auto;
   width: 100%;
@@ -160,7 +163,7 @@ a:focus {
   display: none;
   width: 100%;
   background: var(--nav-bg);
-  color: #ffffff;
+  color: #0f172a;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   font-weight: 600;
@@ -198,7 +201,7 @@ a:focus {
 
 .main-nav > ul > li {
   position: relative;
-  border-right: 1px solid #ffffff;
+  border-right: 1px solid #cbd5e1;
 }
 
 .main-nav > ul > li:last-child {
@@ -207,22 +210,22 @@ a:focus {
 
 .main-nav ul li a {
   display: block;
-  color: #ffffff;
+  color: #1e293b;
   text-decoration: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   font-weight: 600;
   text-transform: capitalize;
   padding: 0 18px;
-  line-height: 50px;
+  line-height: 48px;
   white-space: nowrap;
 }
 
 .main-nav > ul > li:hover > a,
 .main-nav > ul > li:focus-within > a,
 .main-nav > ul > li > a.active {
-  background-color: rgba(250, 250, 250, 0.96);
-  color: #000000;
+  background-color: #bae6fd;
+  color: #0c4a6e;
 }
 
 /* Submenu */
@@ -232,12 +235,13 @@ a:focus {
   top: 100%;
   right: 0;
   min-width: 210px;
-  background-color: #919191;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
   list-style: none;
   margin: 0;
   padding: 0;
   z-index: 100;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
 }
 
 .main-nav ul li.has-children:hover > ul.sub-menu,
@@ -246,7 +250,7 @@ a:focus {
 }
 
 .main-nav ul ul.sub-menu li {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .main-nav ul ul.sub-menu li:last-child {
@@ -257,12 +261,12 @@ a:focus {
   font-size: 14px;
   line-height: 1.4;
   padding: 12px 16px;
-  color: #ffffff;
+  color: #1e293b;
 }
 
 .main-nav ul ul.sub-menu li a:hover {
-  background-color: #610000;
-  color: #ffffff;
+  background-color: #e0f2fe;
+  color: #0c4a6e;
 }
 
 .dropdown-arrow {
@@ -306,7 +310,7 @@ a:focus {
 .intro-tagline {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 17px;
-  color: var(--headline-red);
+  color: var(--headline-accent);
   margin: 10px 10px 14px;
   font-weight: 700;
 }
@@ -314,7 +318,7 @@ a:focus {
 .intro-social-links {
   font-family: Helvetica, Arial, sans-serif;
   font-size: 17px;
-  color: var(--headline-red);
+  color: var(--headline-accent);
   margin: 0 10px 15px;
   font-weight: 700;
   line-height: 1.5;
@@ -393,7 +397,7 @@ a:focus {
 .job-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
+  gap: 8px;
   margin: 8px 0;
 }
 
@@ -402,31 +406,31 @@ a:focus {
   align-items: center;
   justify-content: center;
   height: 68px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   text-align: center;
   text-decoration: none;
-  color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
-  line-height: 1.15;
-  border: 2px solid #ffffff;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  line-height: 1.2;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .job-box a:hover {
-  opacity: 0.9;
-  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
 }
 
-.bg-olive { background-color: #8d9200; }
-.bg-royal { background-color: #1a2fc8; }
-.bg-orange { background-color: #ff6a00; }
-.bg-crimson { background-color: #a80000; }
-.bg-redorange { background-color: #ff3300; }
-.bg-green { background-color: #006b00; }
-.bg-magenta { background-color: #ef35bf; }
-.bg-sky { background-color: #1e7fe8; }
+.bg-olive { background-color: #ecfccb; color: #365314; border-color: #bef264 !important; }
+.bg-royal { background-color: #dbeafe; color: #1e3a8a; border-color: #93c5fd !important; }
+.bg-orange { background-color: #ffedd5; color: #9a3412; border-color: #fdba74 !important; }
+.bg-crimson { background-color: #ffe4e6; color: #9f1239; border-color: #fda4af !important; }
+.bg-redorange { background-color: #fef3c7; color: #92400e; border-color: #fcd34d !important; }
+.bg-green { background-color: #dcfce7; color: #14532d; border-color: #86efac !important; }
+.bg-magenta { background-color: #fae8ff; color: #701a75; border-color: #f0abfc !important; }
+.bg-sky { background-color: #cffafe; color: #155e75; border-color: #67e8f9 !important; }
 
 /* =========================================================
    CATEGORY BOXES GRID (Result, Admit Card, Latest Job, etc.)
@@ -442,30 +446,34 @@ a:focus {
 .category-card {
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--border-gold);
+  border: 1.5px solid var(--border-accent);
+  border-radius: 6px;
+  overflow: hidden;
   background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   font-family: Helvetica, Arial, sans-serif;
   font-size: 16px;
 }
 
 .category-card-header {
-  background-color: var(--brand-red);
-  color: #ffffff;
+  background-color: var(--brand-light);
+  color: #0c4a6e;
+  border-bottom: 2px solid #7dd3fc;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
   text-align: center;
-  padding: 6px 10px;
+  padding: 8px 10px;
   margin: 0 0 12px;
 }
 
 .category-card-header a {
-  color: #ffffff;
+  color: #0c4a6e;
   text-decoration: none;
 }
 
 .category-card-header a:hover {
-  color: #ffffff;
+  color: #0369a1;
   text-decoration: underline;
 }
 
@@ -508,27 +516,30 @@ a:focus {
 .view-more-btn {
   display: inline-block;
   font-family: Helvetica, Arial, sans-serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #0000a0;
+  color: #1d4ed8;
   text-decoration: none;
-  padding: 5px 12px;
-  border-radius: 2px;
-  background-color: transparent;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .view-more-btn:hover,
 .view-more-btn:focus {
-  background-color: var(--text-dark);
-  color: #ffffff;
+  background-color: #dbeafe;
+  color: #1e3a8a;
 }
 
 /* =========================================================
    INFO & FAQ SECTION BOX
    ========================================================= */
 .info-container {
-  border: 2px solid var(--border-gold);
+  border: 1.5px solid var(--border-accent);
+  border-radius: 6px;
+  overflow: hidden;
   background-color: #ffffff;
   padding: 6px;
   margin: 18px auto 12px;
@@ -539,23 +550,26 @@ a:focus {
 }
 
 .info-heading {
-  background-color: var(--brand-red);
-  color: #ffffff;
+  background-color: var(--brand-light);
+  color: #0c4a6e;
+  border-top: 1px solid #bae6fd;
+  border-bottom: 2px solid #7dd3fc;
   font-family: "Noto Sans", Arial, sans-serif;
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
   text-align: center;
   text-transform: capitalize;
-  padding: 8px 12px;
+  padding: 9px 12px;
   margin: 14px -6px 12px;
 }
 
 .info-heading:first-child {
   margin-top: -6px;
+  border-top: none;
 }
 
 .info-heading a {
-  color: #ffffff;
+  color: #0c4a6e;
   text-decoration: underline;
 }
 
@@ -611,8 +625,10 @@ a:focus {
    DEDICATED SUBPAGE STYLES
    ========================================================= */
 .page-banner {
-  background-color: var(--brand-red);
-  color: #ffffff;
+  background: linear-gradient(135deg, #e0f2fe 0%, #eff6ff 100%);
+  color: #0c4a6e;
+  border: 1.5px solid var(--border-accent);
+  border-radius: 6px;
   text-align: center;
   padding: 16px;
   margin: 10px 0 18px;
@@ -621,29 +637,32 @@ a:focus {
 .page-banner h1 {
   margin: 0;
   font-size: 26px;
-  color: #ffffff;
+  color: #0c4a6e;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .page-banner p {
   margin: 6px 0 0;
   font-size: 15px;
-  color: #ffe4ea;
+  color: #0369a1;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .full-list-box {
-  border: 2px solid var(--border-gold);
+  border: 1.5px solid var(--border-accent);
+  border-radius: 6px;
+  overflow: hidden;
   background: #ffffff;
   padding: 16px 20px;
   margin-bottom: 20px;
 }
 
 .full-list-box h2 {
-  background-color: var(--brand-red);
-  color: #ffffff;
+  background-color: var(--brand-light);
+  color: #0c4a6e;
+  border-bottom: 2px solid #7dd3fc;
   text-align: center;
-  padding: 8px 12px;
+  padding: 9px 12px;
   margin: -16px -20px 16px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 22px;
@@ -667,7 +686,8 @@ a:focus {
 
 /* Post Detail Page Styles */
 .post-detail-box {
-  border: 2px solid var(--border-gold);
+  border: 1.5px solid var(--border-accent);
+  border-radius: 6px;
   background: #ffffff;
   padding: 18px 20px;
   margin-bottom: 20px;
@@ -677,7 +697,7 @@ a:focus {
 }
 
 .post-detail-title {
-  color: #ab183d;
+  color: #1e40af;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 24px;
   font-weight: 700;
@@ -687,7 +707,7 @@ a:focus {
 
 .post-meta-row {
   text-align: center;
-  color: #006b00;
+  color: #0f766e;
   font-weight: 700;
   margin-bottom: 14px;
   font-family: Arial, Helvetica, sans-serif;
@@ -701,21 +721,22 @@ a:focus {
 
 .post-summary-table th,
 .post-summary-table td {
-  border: 1px solid #555555;
+  border: 1px solid #cbd5e1;
   padding: 10px 12px;
   vertical-align: top;
 }
 
 .post-summary-table th {
-  background-color: #ab183d;
-  color: #ffffff;
+  background-color: var(--brand-light);
+  color: #0c4a6e;
+  border-bottom: 2px solid #7dd3fc;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
   text-align: center;
 }
 
 .post-summary-table .subhead-green {
-  color: #006b00;
+  color: #0f766e;
   font-size: 17px;
   font-weight: 700;
   text-align: center;
@@ -724,7 +745,7 @@ a:focus {
 }
 
 .post-summary-table .subhead-pink {
-  color: #b0006d;
+  color: #0369a1;
   font-size: 17px;
   font-weight: 700;
   text-align: center;
@@ -749,23 +770,24 @@ a:focus {
 
 .post-action-btn {
   display: inline-block;
-  background-color: #0000ee;
-  color: #ffffff;
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  border: 1px solid #93c5fd;
   padding: 6px 14px;
   text-decoration: none;
-  border-radius: 2px;
+  border-radius: 4px;
   font-size: 14px;
   font-weight: 700;
 }
 
 .post-action-btn:hover {
-  background-color: #ab183d;
-  color: #ffffff;
+  background-color: #bae6fd;
+  color: #0c4a6e;
 }
 
 .notice-box {
-  background-color: #fff8e7;
-  border: 1px solid var(--border-gold);
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
   padding: 12px 14px;
   margin-top: 14px;
   font-family: Arial, Helvetica, sans-serif;
@@ -800,7 +822,8 @@ a:focus {
 
 .site-footer-dark {
   background-color: var(--footer-bg);
-  color: #ffffff;
+  color: #1e293b;
+  border-top: 3px solid #93c5fd;
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 30px 24px 18px;
@@ -818,10 +841,10 @@ a:focus {
   display: inline-block;
   margin: 0 0 14px;
   font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
+  font-weight: 700;
+  color: #0f172a;
   padding-bottom: 4px;
-  border-bottom: 2px solid #e48f34;
+  border-bottom: 2px solid #38bdf8;
 }
 
 .footer-col ul {
@@ -836,7 +859,7 @@ a:focus {
 }
 
 .footer-col ul li a {
-  color: #e2e8f0;
+  color: #334155;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -844,19 +867,21 @@ a:focus {
 }
 
 .footer-col ul li a:hover {
-  color: #fa8787;
+  color: #0284c7;
+  text-decoration: underline;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-top: 1px solid #cbd5e1;
   padding-top: 14px;
   text-align: center;
   font-size: 14px;
-  color: #cbd5e1;
+  color: #475569;
 }
 
 .footer-bottom a {
-  color: #ffffff;
+  color: #0369a1;
+  font-weight: 700;
   text-decoration: underline;
 }
 
@@ -916,7 +941,7 @@ a:focus {
 
   .main-nav > ul > li {
     border-right: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid #cbd5e1;
   }
 
   .main-nav ul li a {
@@ -928,7 +953,7 @@ a:focus {
   .main-nav ul ul.sub-menu {
     position: static;
     box-shadow: none;
-    background-color: #262626;
+    background-color: #e2e8f0;
   }
 
   .site-content {
