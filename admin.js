@@ -1027,7 +1027,7 @@
   function buildStaticPostHtml(catKey, item) {
     var catLabel = (siteData.categories[catKey] && siteData.categories[catKey].label) ||
       (catKey === "trending" ? "Trending Job" : catKey === "marquee" ? "Announcement" : "Latest Job");
-    var catPage = (siteData.categories[catKey] && "/" + (siteData.categories[catKey].page || (catKey + ".html"))) || "/";
+    var catPage = (siteData.categories[catKey] && "https://www.job-alert.info/" + (siteData.categories[catKey].page || (catKey + ".html")).replace(/^\//, "")) || "https://www.job-alert.info/";
     var postSlugVal = item.slug || slugifyTitle(item.title || item.id || "post");
     var titleEsc = escapeHtmlText(item.title || "Job Post");
     var catEsc = escapeHtmlText(catLabel);
@@ -1072,24 +1072,24 @@
       '  <link rel="stylesheet" href="/style.css">' + customStyleTag + '\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
       '  <header class="site-header" id="masthead"><div class="inside-header"><div class="site-branding">' +
-      '<p class="main-title"><a href="/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
+      '<p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
       '</div></div></header>\n' +
       '  <nav class="main-navigation" id="site-navigation"><input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">' +
       '<label for="nav-toggle" class="menu-toggle-label">Menu</label><div class="inside-navigation"><div class="main-nav"><ul>' +
-      '<li><a href="/">Home</a></li><li><a href="/latestjob.html">Latest job</a></li><li><a href="/admitcard.html">Admit Card</a></li>' +
-      '<li><a href="/result.html">Results</a></li><li><a href="/admission.html">Admission</a></li><li><a href="/up-scholarship.html">UP Scholarship</a></li>' +
-      '<li><a href="/syllabus.html">Syllabus</a></li><li class="has-children"><a href="/about.html">More <span class="dropdown-arrow">&#9660;</span></a>' +
-      '<ul class="sub-menu"><li><a href="/about.html">About Us</a></li><li><a href="/terms.html">Terms And Conditions</a></li>' +
-      '<li><a href="/admin.html">Admin Panel</a></li><li><a href="/contact.html">Contact Us</a></li></ul></li></ul></div></div></nav>\n' +
+      '<li><a href="https://www.job-alert.info/">Home</a></li><li><a href="https://www.job-alert.info/latestjob.html">Latest job</a></li><li><a href="https://www.job-alert.info/admitcard.html">Admit Card</a></li>' +
+      '<li><a href="https://www.job-alert.info/result.html">Results</a></li><li><a href="https://www.job-alert.info/admission.html">Admission</a></li><li><a href="https://www.job-alert.info/up-scholarship.html">UP Scholarship</a></li>' +
+      '<li><a href="https://www.job-alert.info/syllabus.html">Syllabus</a></li><li class="has-children"><a href="https://www.job-alert.info/about.html">More <span class="dropdown-arrow">&#9660;</span></a>' +
+      '<ul class="sub-menu"><li><a href="https://www.job-alert.info/about.html">About Us</a></li><li><a href="https://www.job-alert.info/terms.html">Terms And Conditions</a></li>' +
+      '<li><a href="https://www.job-alert.info/admin.html">Admin Panel</a></li><li><a href="https://www.job-alert.info/contact.html">Contact Us</a></li></ul></li></ul></div></div></nav>\n' +
       '  <main class="site-content" id="content">\n' +
-      '    <div class="breadcrumb"><a href="/">Home</a> &raquo; <a href="' + catPage + '">' + catEsc + '</a> &raquo; ' + titleEsc + '</div>\n' +
+      '    <div class="breadcrumb"><a href="https://www.job-alert.info/">Home</a> &raquo; <a href="' + catPage + '">' + catEsc + '</a> &raquo; ' + titleEsc + '</div>\n' +
       '    <article class="post-detail-box">\n' +
       '      <h1 class="post-detail-title">' + titleEsc + '</h1>\n' +
       '      <p class="post-meta-row">Post Category: ' + catEsc + ' | Official Portal: job-alert.info</p>\n' +
       '      ' + bodyInner + '\n' +
-      '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="/">Home</a></div>\n' +
+      '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="https://www.job-alert.info/">Home</a></div>\n' +
       '    </article>\n  </main>\n' +
-      '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="/">job-alert.info</a> | Official Website of Job Alert.</div></footer>\n' +
+      '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="https://www.job-alert.info/">job-alert.info</a> | Official Website of Job Alert.</div></footer>\n' +
       '  <script src="/exit-popup.js?v=5"></script>\n</body>\n</html>\n';
   }
 

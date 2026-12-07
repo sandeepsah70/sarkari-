@@ -43,18 +43,32 @@
   function makeCleanPostUrl(slug) {
     var cleanSlug = encodeURIComponent(slug || "post");
     if (window.location.protocol.indexOf("http") === 0) {
-      return "/post/" + cleanSlug;
+      return "https://www.job-alert.info/post/" + cleanSlug;
     }
     return "post.html?job=" + cleanSlug;
   }
 
   function normalizeHref(href) {
     if (!href) return "";
-    var m = href.match(/^\/?posts\/([^/?#]+)\.html$/i);
-    if (m && window.location.protocol.indexOf("http") === 0) {
-      return "/post/" + m[1];
+    var clean = String(href).trim();
+    var m = clean.match(/^\/?posts\/([^/?#]+)\.html$/i);
+    if (m) {
+      return window.location.protocol.indexOf("http") === 0
+        ? ("https://www.job-alert.info/post/" + m[1])
+        : ("post.html?job=" + m[1]);
     }
-    return href;
+    if (window.location.protocol.indexOf("http") === 0) {
+      if (/^https:\/\/job-alert\.info\//i.test(clean)) {
+        return clean.replace(/^https:\/\/job-alert\.info\//i, "https://www.job-alert.info/");
+      }
+      if (/^\//.test(clean)) {
+        return "https://www.job-alert.info" + clean;
+      }
+      if (!/^[a-z]+:/i.test(clean) && clean.charAt(0) !== "#") {
+        return "https://www.job-alert.info/" + clean;
+      }
+    }
+    return clean;
   }
 
   function buildItemHref(catKey, item) {
@@ -89,7 +103,7 @@
         a.className = box.colorClass || "bg-royal";
         a.href = (box.isCustom || box.isEdited || box.customHtml || box.customCss)
           ? makeCleanPostUrl(box.slug || slugifyTitle(box.title || box.id))
-          : (normalizeHref(box.href) || "latestjob.html");
+          : (normalizeHref(box.href) || "https://www.job-alert.info/latestjob.html");
         a.textContent = box.title || "";
         wrap.appendChild(a);
         jobGrid.appendChild(wrap);
@@ -112,7 +126,7 @@
           var a = document.createElement("a");
           a.href = (item.isCustom || item.isEdited || item.customHtml || item.customCss)
             ? makeCleanPostUrl(item.slug || slugifyTitle(item.title || item.id))
-            : (normalizeHref(item.href) || "latestjob.html");
+            : (normalizeHref(item.href) || "https://www.job-alert.info/latestjob.html");
           a.textContent = item.title || "";
           track.appendChild(a);
         });
@@ -125,7 +139,7 @@
       var ul = card.querySelector("ul.sarkari-quick-list");
       if (!headerLink || !ul) return;
       var hrefAttr = headerLink.getAttribute("href") || "";
-      var catKey = hrefAttr.replace(/\.html$/i, "");
+      var catKey = hrefAttr.split("/").pop().replace(/\.html$/i, "");
       if (data.categories[catKey] && Array.isArray(data.categories[catKey].items)) {
         renderCategoryList(ul, catKey, data.categories[catKey].items);
       }
