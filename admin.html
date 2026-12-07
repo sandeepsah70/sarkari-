@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel | Job Alert (job-alert.info)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -73,6 +74,10 @@
       <div class="stat-card">
         <h3>Admit Cards</h3>
         <p class="stat-num" id="stat-admitcards">0</p>
+      </div>
+      <div class="stat-card">
+        <h3>Gmail Subscribers</h3>
+        <p class="stat-num" id="stat-subscribers">0</p>
       </div>
     </div>
 
@@ -264,6 +269,37 @@
         </div>
       </section>
     </div>
+
+    <!-- Gmail Subscribers Panel -->
+    <section class="panel-card" style="margin-top:20px;">
+      <div class="panel-card-header">
+        <span>Gmail Job Alert Subscribers (Exit Intent Popup)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="export-subs-csv-btn">Export CSV</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clear-subs-btn">Clear All</button>
+        </div>
+      </div>
+      <div class="panel-card-body">
+        <div class="toolbar-row">
+          <input type="search" id="sub-search-input" class="form-control" placeholder="Search Gmail ID...">
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-subs-btn">Refresh List</button>
+        </div>
+        <div class="posts-table-wrap" style="max-height:320px;">
+          <table class="posts-table">
+            <thead>
+              <tr>
+                <th style="width:55px;">#</th>
+                <th>Gmail ID</th>
+                <th>Visited Page</th>
+                <th style="width:190px;">Date &amp; Time</th>
+                <th style="width:100px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="subs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
     <!-- Backup & Reset Utility Bar -->
     <div class="utility-bar">

@@ -4,6 +4,7 @@
   var DATA_KEY = "jobalert_site_data_v1";
   var AUTH_KEY = "jobalert_admin_creds_v1";
   var SESSION_KEY = "jobalert_admin_logged_in";
+  var SUBSCRIBERS_KEY = "jobalert_email_subscribers_v1";
 
   var DEFAULT_CREDS = {
     username: "admin",
@@ -301,6 +302,82 @@
     document.getElementById("stat-latest-jobs").textContent = ((siteData.categories.latestjob || {}).items || []).length;
     document.getElementById("stat-results").textContent = ((siteData.categories.result || {}).items || []).length;
     document.getElementById("stat-admitcards").textContent = ((siteData.categories.admitcard || {}).items || []).length;
+    document.getElementById("stat-subscribers").textContent = loadSubscribers().length;
+  }
+
+  function loadSubscribers() {
+    try {
+      var raw = localStorage.getItem(SUBSCRIBERS_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSubscribers(list) {
+    localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(list));
+  }
+
+  function renderSubscribers() {
+    var tbody = document.getElementById("subs-tbody");
+    var subSearch = document.getElementById("sub-search-input");
+    if (!tbody) return;
+    var q = ((subSearch && subSearch.value) || "").trim().toLowerCase();
+    var list = loadSubscribers().filter(function (s) {
+      if (!q) return true;
+      return (s.email || "").toLowerCase().includes(q) || (s.page || "").toLowerCase().includes(q);
+    });
+
+    tbody.innerHTML = "";
+    if (list.length === 0) {
+      var trE = document.createElement("tr");
+      var tdE = document.createElement("td");
+      tdE.colSpan = 5;
+      tdE.style.textAlign = "center";
+      tdE.textContent = "Abhi koi Gmail ID subscribe nahi hua hai.";
+      trE.appendChild(tdE);
+      tbody.appendChild(trE);
+      return;
+    }
+
+    list.forEach(function (sub, idx) {
+      var tr = document.createElement("tr");
+
+      var tdNum = document.createElement("td");
+      tdNum.textContent = String(idx + 1);
+      tr.appendChild(tdNum);
+
+      var tdEmail = document.createElement("td");
+      tdEmail.style.fontWeight = "600";
+      tdEmail.textContent = sub.email || "";
+      tr.appendChild(tdEmail);
+
+      var tdPage = document.createElement("td");
+      tdPage.textContent = sub.page || "/";
+      tr.appendChild(tdPage);
+
+      var tdDate = document.createElement("td");
+      tdDate.textContent = sub.date || "";
+      tr.appendChild(tdDate);
+
+      var tdAct = document.createElement("td");
+      var rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "btn btn-danger btn-sm";
+      rmBtn.textContent = "Remove";
+      rmBtn.addEventListener("click", function () {
+        if (!confirm('Remove "' + sub.email + '"?')) return;
+        var all = loadSubscribers().filter(function (x) { return x.id !== sub.id; });
+        saveSubscribers(all);
+        renderDashboard();
+      });
+      tdAct.appendChild(rmBtn);
+      tr.appendChild(tdAct);
+
+      tbody.appendChild(tr);
+    });
   }
 
   function getTargetArray(catKey) {
@@ -424,6 +501,7 @@
   function renderDashboard() {
     updateStats();
     renderTable();
+    renderSubscribers();
   }
 
   function moveItem(catKey, index, dir) {
@@ -548,6 +626,43 @@
 
   filterCategory.addEventListener("change", renderTable);
   searchInput.addEventListener("input", renderTable);
+
+  var subSearchInput = document.getElementById("sub-search-input");
+  var refreshSubsBtn = document.getElementById("refresh-subs-btn");
+  var exportSubsCsvBtn = document.getElementById("export-subs-csv-btn");
+  var clearSubsBtn = document.getElementById("clear-subs-btn");
+
+  if (subSearchInput) subSearchInput.addEventListener("input", renderSubscribers);
+  if (refreshSubsBtn) refreshSubsBtn.addEventListener("click", renderDashboard);
+  if (clearSubsBtn) {
+    clearSubsBtn.addEventListener("click", function () {
+      if (!confirm("Kya aap saare Gmail subscribers ko clear karna chahte hain?")) return;
+      saveSubscribers([]);
+      renderDashboard();
+    });
+  }
+  if (exportSubsCsvBtn) {
+    exportSubsCsvBtn.addEventListener("click", function () {
+      var list = loadSubscribers();
+      var rows = [["Gmail ID", "Page", "Date & Time"]].concat(list.map(function (s) {
+        return [s.email || "", s.page || "", s.date || ""];
+      }));
+      var csv = rows.map(function (r) {
+        return r.map(function (cell) {
+          return '"' + String(cell).replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\r\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "jobalert-gmail-subscribers.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
 
   exportBtn.addEventListener("click", function () {
     var blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
