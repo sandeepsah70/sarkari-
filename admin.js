@@ -7,6 +7,75 @@
   var SUBSCRIBERS_KEY = "jobalert_email_subscribers_v1";
   var GH_KEY = "jobalert_gh_config_v1";
 
+  var hostingerMode = false;
+  var backendCheckPromise = null;
+
+  async function apiRequest(action, method, body) {
+    var opts = {
+      method: method || "GET",
+      cache: "no-store",
+      credentials: "same-origin"
+    };
+    if (body !== undefined) {
+      opts.headers = { "Content-Type": "application/json" };
+      opts.body = JSON.stringify(body);
+    }
+    var res = await fetch("/api.php?action=" + encodeURIComponent(action) + "&t=" + Date.now(), opts);
+    var json = null;
+    try {
+      json = await res.json();
+    } catch (e) {}
+    if (!res.ok || !json || json.ok === false) {
+      var msg = (json && json.error) ? json.error : ("Server error (HTTP " + res.status + ")");
+      var err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return json;
+  }
+
+  async function detectBackend() {
+    if (window.location.protocol.indexOf("http") !== 0 || !window.fetch) {
+      hostingerMode = false;
+      return { hostinger: false, loggedIn: false };
+    }
+    try {
+      var ping = await apiRequest("ping", "GET");
+      if (ping && ping.backend === "hostinger-php") {
+        hostingerMode = true;
+        return { hostinger: true, loggedIn: Boolean(ping.loggedIn) };
+      }
+    } catch (e) {}
+    hostingerMode = false;
+    return { hostinger: false, loggedIn: false };
+  }
+
+  async function syncCatalogFromServer() {
+    try {
+      var res = await apiRequest("data", "GET");
+      var remoteData = res && res.data;
+      if (!remoteData || !remoteData.categories) return;
+      if (Number(remoteData.updatedAt || 0) >= Number(siteData.updatedAt || 0)) {
+        migrateDataUrls(remoteData);
+        siteData = remoteData;
+        localStorage.setItem(DATA_KEY, JSON.stringify(siteData));
+        renderDashboard();
+      } else {
+        setGhStatus("<strong>Local Draft Pending:</strong> Is browser me kuch naye posts hain jo abhi Hostinger server par sync nahi hue. Upar <strong>Sync All Posts to Hostinger Live</strong> button dabakar unhe live karein.", "error");
+      }
+    } catch (e) {}
+  }
+
+  async function syncSubscribersFromServer() {
+    try {
+      var res = await apiRequest("subscribers", "GET");
+      if (res && Array.isArray(res.subscribers)) {
+        saveSubscribers(res.subscribers);
+        renderDashboard();
+      }
+    } catch (e) {}
+  }
+
   var DEFAULT_CREDS = {
     username: "admin",
     passwordHash: ""
@@ -186,7 +255,10 @@
       dashboardSection.classList.remove("hidden");
       topActions.classList.remove("hidden");
       renderDashboard();
-      if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
+      if (hostingerMode) {
+        syncCatalogFromServer();
+        syncSubscribersFromServer();
+      } else if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
         fetch("/site-data.json?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (remoteData) {
@@ -212,6 +284,25 @@
     loginError.classList.add("hidden");
     var user = (loginUser.value || "").trim();
     var pass = loginPass.value || "";
+
+    if (backendCheckPromise) {
+      try { await backendCheckPromise; } catch (ignore) {}
+    }
+
+    if (hostingerMode) {
+      try {
+        await apiRequest("login", "POST", { username: user, password: pass });
+        sessionStorage.setItem(SESSION_KEY, "1");
+        loginForm.reset();
+        updatePublishPanelUI();
+        setLoggedInUI(true);
+      } catch (err) {
+        loginError.textContent = (err && err.message) ? err.message : "Invalid Username or Password. Please try again.";
+        loginError.classList.remove("hidden");
+      }
+      return;
+    }
+
     var creds = await getCreds();
     var enteredHash = await hashText(pass);
 
@@ -227,6 +318,9 @@
 
   logoutBtn.addEventListener("click", function () {
     sessionStorage.removeItem(SESSION_KEY);
+    if (hostingerMode) {
+      apiRequest("logout", "POST", {}).catch(function () {});
+    }
     setLoggedInUI(false);
   });
 
@@ -241,14 +335,6 @@
     var newPass = document.getElementById("new-pass").value || "";
     var confirmPass = document.getElementById("confirm-pass").value || "";
 
-    var creds = await getCreds();
-    var currHash = await hashText(currentPass);
-    if (currHash !== creds.passwordHash) {
-      passMsg.textContent = "Current password galat hai.";
-      passMsg.className = "alert alert-error";
-      passMsg.classList.remove("hidden");
-      return;
-    }
     if (!newUser || newPass.length < 5) {
       passMsg.textContent = "Username required hai aur new password kam se kam 5 characters ka hona chahiye.";
       passMsg.className = "alert alert-error";
@@ -257,6 +343,36 @@
     }
     if (newPass !== confirmPass) {
       passMsg.textContent = "New password aur Confirm password match nahi kar rahe.";
+      passMsg.className = "alert alert-error";
+      passMsg.classList.remove("hidden");
+      return;
+    }
+
+    if (hostingerMode) {
+      try {
+        await apiRequest("change_password", "POST", {
+          currentPassword: currentPass,
+          newUsername: newUser,
+          newPassword: newPass
+        });
+        var newHashServer = await hashText(newPass);
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ username: newUser, passwordHash: newHashServer }));
+        changePassForm.reset();
+        passMsg.textContent = "Server par Admin username & password successfully update ho gaya!";
+        passMsg.className = "alert alert-success";
+        passMsg.classList.remove("hidden");
+      } catch (err) {
+        passMsg.textContent = (err && err.message) ? err.message : "Password update failed.";
+        passMsg.className = "alert alert-error";
+        passMsg.classList.remove("hidden");
+      }
+      return;
+    }
+
+    var creds = await getCreds();
+    var currHash = await hashText(currentPass);
+    if (currHash !== creds.passwordHash) {
+      passMsg.textContent = "Current password galat hai.";
       passMsg.className = "alert alert-error";
       passMsg.classList.remove("hidden");
       return;
@@ -462,8 +578,18 @@
       rmBtn.type = "button";
       rmBtn.className = "btn btn-danger btn-sm";
       rmBtn.textContent = "Remove";
-      rmBtn.addEventListener("click", function () {
+      rmBtn.addEventListener("click", async function () {
         if (!confirm('Remove "' + sub.email + '"?')) return;
+        if (hostingerMode) {
+          try {
+            var res = await apiRequest("delete_subscriber", "POST", { id: sub.id });
+            saveSubscribers(Array.isArray(res.subscribers) ? res.subscribers : loadSubscribers().filter(function (x) { return x.id !== sub.id; }));
+            renderDashboard();
+          } catch (err) {
+            alert("Subscriber delete failed: " + (err && err.message ? err.message : err));
+          }
+          return;
+        }
         var all = loadSubscribers().filter(function (x) { return x.id !== sub.id; });
         saveSubscribers(all);
         renderDashboard();
@@ -737,10 +863,26 @@
   var clearSubsBtn = document.getElementById("clear-subs-btn");
 
   if (subSearchInput) subSearchInput.addEventListener("input", renderSubscribers);
-  if (refreshSubsBtn) refreshSubsBtn.addEventListener("click", renderDashboard);
+  if (refreshSubsBtn) {
+    refreshSubsBtn.addEventListener("click", function () {
+      if (hostingerMode) {
+        syncSubscribersFromServer();
+      } else {
+        renderDashboard();
+      }
+    });
+  }
   if (clearSubsBtn) {
-    clearSubsBtn.addEventListener("click", function () {
+    clearSubsBtn.addEventListener("click", async function () {
       if (!confirm("Kya aap saare Gmail subscribers ko clear karna chahte hain?")) return;
+      if (hostingerMode) {
+        try {
+          await apiRequest("clear_subscribers", "POST", {});
+        } catch (err) {
+          alert("Clear subscribers failed: " + (err && err.message ? err.message : err));
+          return;
+        }
+      }
       saveSubscribers([]);
       renderDashboard();
     });
@@ -792,6 +934,9 @@
         saveData(siteData);
         renderDashboard();
         showFormAlert("Backup JSON successfully imported!", "success");
+        if (hostingerMode) {
+          publishAllToHostinger();
+        }
       } catch (err) {
         showFormAlert("Invalid backup JSON file.", "error");
       }
@@ -800,12 +945,22 @@
     reader.readAsText(file);
   });
 
-  resetBtn.addEventListener("click", function () {
+  resetBtn.addEventListener("click", async function () {
     if (!confirm("Kya aap saare custom edits hata kar default Job Alert data restore karna chahte hain?")) return;
     siteData = cloneDefaultData();
     saveData(siteData);
     resetPostForm();
     renderDashboard();
+    if (hostingerMode) {
+      try {
+        await apiRequest("save_catalog", "POST", { siteData: siteData });
+        showFormAlert("Default data restored & synced to Hostinger!", "success");
+        setGhStatus("<strong>Synced Live to Hostinger!</strong> Default data restore ho chuka hai.", "success");
+      } catch (err) {
+        showFormAlert("Default restored locally, Hostinger sync failed: " + (err && err.message ? err.message : err), "error");
+      }
+      return;
+    }
     showFormAlert("Default data restored.", "success");
   });
 
@@ -933,7 +1088,7 @@
       '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="/">Home</a></div>\n' +
       '    </article>\n  </main>\n' +
       '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="/">job-alert.info</a> | Official Website of Job Alert.</div></footer>\n' +
-      '  <script src="/exit-popup.js?v=4"></script>\n</body>\n</html>\n';
+      '  <script src="/exit-popup.js?v=5"></script>\n</body>\n</html>\n';
   }
 
   async function ghGetSha(repo, branch, filePath, token) {
@@ -1013,7 +1168,102 @@
     }
   }
 
+  var publishPanelTitle = document.getElementById("publish-panel-title");
+
+  function updatePublishPanelUI() {
+    if (hostingerMode) {
+      if (publishPanelTitle) publishPanelTitle.textContent = "Hostinger Live Sync (PC & Mobile Auto-Update)";
+      if (ghForm) ghForm.classList.add("hidden");
+      if (publishNowBtn) publishNowBtn.textContent = "Sync All Posts to Hostinger Live";
+      setGhStatus("<strong>Hostinger Live Server Connected:</strong> Bina kisi GitHub Token ke har Add / Edit / Remove post turant PC, Phone aur sabhi visitors ko <code>job-alert.info</code> par dikhega!", "success");
+      return;
+    }
+    if (publishPanelTitle) publishPanelTitle.textContent = "GitHub Live Publish (PC & Mobile Auto-Sync)";
+    if (ghForm) ghForm.classList.remove("hidden");
+    initGhControls();
+  }
+
+  async function publishToHostinger(postPayload, slugToDelete) {
+    setGhStatus("Saving to Hostinger live server... Please wait.", "info");
+    try {
+      var res;
+      if (postPayload && postPayload.item) {
+        var slug = postPayload.item.slug || slugifyTitle(postPayload.item.title || postPayload.item.id);
+        var htmlDoc = buildStaticPostHtml(postPayload.catKey, postPayload.item);
+        res = await apiRequest("save_post", "POST", {
+          siteData: siteData,
+          slug: slug,
+          postHtml: htmlDoc
+        });
+      } else if (slugToDelete) {
+        res = await apiRequest("delete_post", "POST", {
+          siteData: siteData,
+          slug: slugToDelete,
+          deleteFile: true
+        });
+      } else {
+        res = await apiRequest("save_catalog", "POST", {
+          siteData: siteData
+        });
+      }
+      if (res && res.updatedAt) {
+        siteData.updatedAt = Number(res.updatedAt);
+        localStorage.setItem(DATA_KEY, JSON.stringify(siteData));
+      }
+      setGhStatus("<strong>Live on PC &amp; Mobile!</strong> Post successfully Hostinger server par save ho gaya — ab Phone par page refresh karte hi turant dikhega!", "success");
+    } catch (err) {
+      if (err && err.status === 401) {
+        sessionStorage.removeItem(SESSION_KEY);
+        setLoggedInUI(false);
+        loginError.textContent = "Session expire ho gaya. Kripya dubara login karein.";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      var errMsg = (err && err.message) ? err.message : String(err);
+      showFormAlert("Hostinger Sync Failed: " + errMsg, "error");
+      setGhStatus("<strong>Hostinger Sync Error:</strong> " + escapeHtmlText(errMsg), "error");
+    }
+  }
+
+  async function publishAllToHostinger() {
+    setGhStatus("Syncing all posts & live catalog to Hostinger server...", "info");
+    try {
+      var flat = getFlatItems().filter(function (e) {
+        return e.item.isCustom || e.item.isEdited;
+      });
+      for (var i = 0; i < flat.length; i++) {
+        var slug = flat[i].item.slug || slugifyTitle(flat[i].item.title || flat[i].item.id);
+        var htmlDoc = buildStaticPostHtml(flat[i].catKey, flat[i].item);
+        await apiRequest("save_post", "POST", {
+          siteData: siteData,
+          slug: slug,
+          postHtml: htmlDoc
+        });
+      }
+      var res = await apiRequest("save_catalog", "POST", { siteData: siteData });
+      if (res && res.updatedAt) {
+        siteData.updatedAt = Number(res.updatedAt);
+        localStorage.setItem(DATA_KEY, JSON.stringify(siteData));
+      }
+      setGhStatus("<strong>All Posts Synced Live on Hostinger!</strong> PC aur Mobile dono par <code>job-alert.info</code> update ho chuka hai.", "success");
+      showFormAlert("All posts synced to Hostinger live server!", "success");
+    } catch (err) {
+      if (err && err.status === 401) {
+        sessionStorage.removeItem(SESSION_KEY);
+        setLoggedInUI(false);
+        loginError.textContent = "Session expire ho gaya. Kripya dubara login karein.";
+        loginError.classList.remove("hidden");
+        return;
+      }
+      setGhStatus("<strong>Hostinger Sync Error:</strong> " + escapeHtmlText(err.message || err), "error");
+    }
+  }
+
   function autoPublishIfEnabled(commitMsg, postPayload, slugToDelete) {
+    if (hostingerMode) {
+      publishToHostinger(postPayload, slugToDelete);
+      return;
+    }
     var cfg = getGhConfig();
     if (!cfg.token) {
       showFormAlert("Saved in THIS browser ONLY! Phone par show karne ke liye upar 'GitHub Live Publish' box me apna GitHub Token daal kar Save karein.", "error");
@@ -1026,6 +1276,9 @@
   }
 
   async function publishAllCustomAndCatalog() {
+    if (hostingerMode) {
+      return publishAllToHostinger();
+    }
     var cfg = getGhConfig();
     if (!cfg.token) {
       setGhStatus("<strong>Pehle GitHub Token enter karke Save karein!</strong>", "error");
@@ -1122,8 +1375,22 @@
     });
   });
 
-  initGhControls();
+  updatePublishPanelUI();
 
-  // Boot
-  setLoggedInUI(sessionStorage.getItem(SESSION_KEY) === "1");
+  // Boot: detect Hostinger PHP backend first, then sync auth UI state
+  backendCheckPromise = detectBackend().then(function (info) {
+    updatePublishPanelUI();
+    if (info.hostinger) {
+      if (info.loggedIn) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        setLoggedInUI(true);
+      } else {
+        sessionStorage.removeItem(SESSION_KEY);
+        setLoggedInUI(false);
+      }
+    } else {
+      setLoggedInUI(sessionStorage.getItem(SESSION_KEY) === "1");
+    }
+    return info;
+  });
 })();

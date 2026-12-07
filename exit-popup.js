@@ -139,6 +139,14 @@
       saveSubscribers(list);
       localStorage.setItem(SUBSCRIBED_FLAG, "1");
 
+      if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
+        fetch("/api.php?action=subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, page: window.location.pathname || "/" })
+        }).catch(function () {});
+      }
+
       msgBox.textContent = "Shukriya! Aapka Gmail ID save ho gaya hai. Ab aapko all jobs ki notification milti rahegi.";
       msgBox.className = "exit-popup-msg success";
       form.reset();

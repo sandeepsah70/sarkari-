@@ -161,18 +161,35 @@
     var current = pickNewestData(null);
     if (current) applyData(current);
 
-    // Fetch fresh live site-data.json from server so Phone & all browsers see newly published GitHub updates immediately
+    // Fetch fresh live data from Hostinger PHP API (or site-data.json) so PC & Phone always match
     if (window.location.protocol.indexOf("http") === 0 && window.fetch) {
-      fetch("/site-data.json?t=" + Date.now(), { cache: "no-store" })
+      fetch("/api.php?action=data&t=" + Date.now(), { cache: "no-store" })
         .then(function (res) {
-          return res.ok ? res.json() : null;
+          if (!res.ok) return null;
+          return res.json();
         })
-        .then(function (remoteData) {
-          if (!remoteData || !remoteData.categories) return;
-          var winner = pickNewestData(remoteData);
-          if (winner) applyData(winner);
+        .then(function (payload) {
+          if (payload && payload.ok && payload.data && payload.data.categories) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(payload.data));
+            } catch (e) {}
+            applyData(payload.data);
+            return true;
+          }
+          return false;
         })
-        .catch(function () {});
+        .catch(function () { return false; })
+        .then(function (handledByPhp) {
+          if (handledByPhp) return;
+          fetch("/site-data.json?t=" + Date.now(), { cache: "no-store" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (remoteData) {
+              if (!remoteData || !remoteData.categories) return;
+              var winner = pickNewestData(remoteData);
+              if (winner) applyData(winner);
+            })
+            .catch(function () {});
+        });
     }
   });
 })();

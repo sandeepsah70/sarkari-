@@ -1,0 +1,20 @@
+Options -MultiViews
+RewriteEngine On
+
+# Serve clean URLs /post/<slug> -> /post/<slug>.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/post/$1.html -f
+RewriteRule ^post/([^/]+)/?$ /post/$1.html [L]
+
+# Fallback for dynamic/newly added posts
+ErrorDocument 404 /404.html
+
+# Disable stale browser/CDN caching on live data and API
+<IfModule mod_headers.c>
+  <FilesMatch "^(site-data\.json|site-data\.js|api\.php)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
