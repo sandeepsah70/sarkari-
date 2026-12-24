@@ -1,0 +1,20 @@
+# Job Alert (job-alert.info)
+
+> Independent Indian recruitment, admit card, answer key, syllabus, admission, and exam result updates portal. Not affiliated with any government ministry or examination authority.
+
+## Core Categories
+- [Latest Government Jobs](https://www.job-alert.info/latestjob.html): Active Central and State recruitment summaries.
+- [Admit Cards](https://www.job-alert.info/admitcard.html): Hall ticket releases, exam city slips, and exam schedules.
+- [Exam Results](https://www.job-alert.info/result.html): Scorecards, merit lists, and category cut-off updates.
+- [Answer Keys](https://www.job-alert.info/answerkey.html): Provisional and final answer keys with objection windows.
+- [Exam Syllabus](https://www.job-alert.info/syllabus.html): Subject-wise exam patterns and syllabus summaries.
+- [Admissions](https://www.job-alert.info/admission.html): Entrance forms, university counselling, and admissions.
+- [UP Scholarship](https://www.job-alert.info/up-scholarship.html): UP Pre-Matric and Post-Matric scholarship guides.
+- [Certificates](https://www.job-alert.info/certificate.html): TET, NET, and university certificate verification guides.
+- [Outsourcing & Offline Jobs](https://www.job-alert.info/outsourcing.html): District contractual and offline recruitment notices.
+- [Important Citizen Portals](https://www.job-alert.info/important.html): SSC OTR, Voter ID EPIC, NIELIT CCC, and e-KYC resources.
+
+## Policies & Information
+- [About Job Alert](https://www.job-alert.info/about.html): Editorial mission and official .gov.in/.nic.in verification rules.
+- [Contact & Verification](https://www.job-alert.info/contact.html): Portal channels and corrections guidance.
+- [Terms & Disclaimer](https://www.job-alert.info/terms.html): Free access and official non-affiliation disclaimer.
