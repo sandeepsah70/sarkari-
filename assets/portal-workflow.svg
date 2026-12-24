@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-label="4-step official government job verification workflow on job-alert.info">
+  <rect width="800" height="220" rx="8" fill="#fef9f2" stroke="#d6d3cc" stroke-width="2"/>
+  <rect width="800" height="44" rx="6" fill="#7a001e"/>
+  <rect y="36" width="800" height="8" fill="#7a001e"/>
+  <rect y="44" width="800" height="4" fill="#d97706"/>
+  <text x="20" y="28" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">job-alert.info | 4-Step Official Govt Job Verification Workflow</text>
+
+  <g transform="translate(20,66)">
+    <rect width="170" height="132" rx="8" fill="#ffffff" stroke="#14532d" stroke-width="2"/>
+    <rect width="170" height="34" rx="6" fill="#14532d"/>
+    <text x="12" y="22" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">1. Select Notice</text>
+    <text x="12" y="58" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Open Latest Job,</text>
+    <text x="12" y="78" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Admit Card, or</text>
+    <text x="12" y="98" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Result summary.</text>
+  </g>
+  <polygon points="196,127 210,132 196,137" fill="#d97706"/>
+
+  <g transform="translate(216,66)">
+    <rect width="170" height="132" rx="8" fill="#ffffff" stroke="#003366" stroke-width="2"/>
+    <rect width="170" height="34" rx="6" fill="#003366"/>
+    <text x="12" y="22" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">2. Check Eligibility</text>
+    <text x="12" y="58" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Verify Age Cut-Off,</text>
+    <text x="12" y="78" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Photo KB Rules &amp;</text>
+    <text x="12" y="98" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Qualification PDF.</text>
+  </g>
+  <polygon points="392,127 406,132 392,137" fill="#d97706"/>
+
+  <g transform="translate(412,66)">
+    <rect width="170" height="132" rx="8" fill="#ffffff" stroke="#7a001e" stroke-width="2"/>
+    <rect width="170" height="34" rx="6" fill="#7a001e"/>
+    <text x="12" y="22" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">3. Official .gov.in</text>
+    <text x="12" y="58" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Match Advt. No. &amp;</text>
+    <text x="12" y="78" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">deadlines directly</text>
+    <text x="12" y="98" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">on board portal.</text>
+  </g>
+  <polygon points="588,127 602,132 588,137" fill="#d97706"/>
+
+  <g transform="translate(608,66)">
+    <rect width="172" height="132" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <rect width="172" height="34" rx="6" fill="#0f172a"/>
+    <text x="12" y="22" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">4. Submit Safely</text>
+    <text x="12" y="58" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">Use OTR ID, pay</text>
+    <text x="12" y="78" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">on govt gateway,</text>
+    <text x="12" y="98" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="13">save receipt PDF.</text>
+  </g>
+</svg>

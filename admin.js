@@ -1133,7 +1133,7 @@
       schemaScriptTag +
       '  <link rel="icon" type="image/png" href="/assets/logo-512.png">\n' +
       '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
-      '  <link rel="stylesheet" href="/style.css?v=9">' + customStyleTag + '\n</head>\n<body>\n' +
+      '  <link rel="stylesheet" href="/style.css?v=10">' + customStyleTag + '\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
       '  <header class="site-header" id="masthead"><div class="inside-header"><div class="site-branding">' +
       '<p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
@@ -1153,7 +1153,7 @@
       '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="https://www.job-alert.info/">Home</a></div>\n' +
       '    </article>\n  </main>\n' +
       '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="https://www.job-alert.info/">job-alert.info</a> | Independent Job &amp; Exam Updates Portal.</div></footer>\n' +
-      '  <script src="/nav-a11y.js?v=9" defer></script>\n</body>\n</html>\n';
+      '  <script src="/nav-a11y.js?v=10" defer></script>\n</body>\n</html>\n';
   }
 
   async function ghGetSha(repo, branch, filePath, token) {

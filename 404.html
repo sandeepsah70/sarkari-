@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, nofollow">
   <title>Page Not Found | Job Alert</title>
   <meta name="description" content="The requested recruitment or exam page could not be found on job-alert.info.">
   <link rel="canonical" id="canonical-link" href="https://www.job-alert.info/">
   <link rel="icon" type="image/png" href="/assets/logo-512.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
   <script type="application/ld+json" id="page-schema">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.job-alert.info/404.html#webpage", "url": "https://www.job-alert.info/404.html", "name": "Page Not Found | Job Alert", "description": "The requested recruitment or exam page could not be found on job-alert.info.", "isPartOf": {"@id": "https://www.job-alert.info/#website"}, "about": {"@id": "https://www.job-alert.info/#organization"}, "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "@id": "https://www.job-alert.info/404.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.job-alert.info/"}, {"@type": "ListItem", "position": 2, "name": "404", "item": "https://www.job-alert.info/404.html"}]}]}</script>
 </head>
 <body>
@@ -18,8 +19,13 @@
   <header class="site-header" id="masthead" aria-label="Site Header">
     <div class="inside-header">
       <div class="site-branding">
-        <p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p>
-        <p class="site-description">job-alert.info</p>
+        <div class="brand-row">
+          <img src="assets/logo-512.png" alt="Job Alert Logo" width="48" height="48" class="brand-logo" loading="eager">
+          <div>
+            <p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p>
+            <p class="site-description">job-alert.info</p>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -148,8 +154,10 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources &amp; Info</h4>
+        <h4>Tools &amp; Resources</h4>
         <ul>
+          <li><a href="https://www.job-alert.info/age-calculator.html">Age Limit Calculator 2026</a></li>
+          <li><a href="https://www.job-alert.info/photo-signature-guide.html">Photo &amp; Signature Size Guide</a></li>
           <li><a href="https://www.job-alert.info/apps.html#android">Android App Guide</a></li>
           <li><a href="https://www.job-alert.info/apps.html#ios">iOS App Guide</a></li>
           <li><a href="https://www.job-alert.info/up-scholarship.html">UP Scholarship</a></li>
@@ -177,7 +185,7 @@
     </div>
   </footer>
 
-  <script src="/site-data.js?v=9" defer></script>
+  <script src="/site-data.js?v=10" defer></script>
   <script>
     (function () {
       function slugifyTitle(text) {
@@ -365,7 +373,7 @@
       }
 
       if (window.fetch) {
-        fetch("/site-data.js?v=7on?t=" + Date.now(), { cache: "no-store" })
+        fetch("/site-data.js?v=10on?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (remoteData) {
             var hit = findPost(remoteData);
@@ -381,6 +389,6 @@
       }
     })();
   </script>
-  <script src="/nav-a11y.js?v=9" defer></script>
+  <script src="/nav-a11y.js?v=10" defer></script>
 </body>
 </html>

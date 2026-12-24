@@ -1230,3 +1230,232 @@ a:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* === JOB ALERT v10 TOOLS, SEARCH & VISUALS === */
+.brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+  border: 2px solid #d97706;
+  flex-shrink: 0;
+}
+
+.portal-search-wrap {
+  background: #fff8eb;
+  border: 1.5px solid #d97706;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.portal-search-wrap label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #7a001e;
+}
+
+.portal-search-input {
+  flex: 1 1 260px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.portal-search-input:focus {
+  outline: 2px solid rgba(122, 0, 30, 0.25);
+  border-color: #7a001e;
+}
+
+.search-status-msg {
+  width: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #14532d;
+  margin: 2px 0 0;
+}
+
+.tools-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
+.tool-card-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 54px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1.5px solid #0009b3;
+  border-left: 5px solid #7a001e;
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.tool-card-link strong {
+  color: #7a001e;
+  font-size: 15px;
+}
+
+.tool-card-link span {
+  color: #334155;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.tool-card-link:hover {
+  background: #fff8eb;
+}
+
+.official-boards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.board-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-decoration: none;
+}
+
+.board-pill strong {
+  color: #0000cc;
+  font-size: 14px;
+}
+
+.board-pill span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.board-pill:hover {
+  border-color: #7a001e;
+  background: #fff8eb;
+}
+
+.workflow-banner-wrap {
+  margin: 14px 0;
+  text-align: center;
+}
+
+.workflow-banner-img {
+  margin: 0 auto;
+  border-radius: 6px;
+  border: 1px solid #d6d3cc;
+}
+
+.tool-panel {
+  border: 2px solid #0009b3;
+  background: #ffffff;
+  padding: 16px;
+  margin: 14px 0 18px;
+}
+
+.tool-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.tool-field label {
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.tool-field input,
+.tool-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  background: #7a001e;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-btn:hover {
+  background: #000000;
+}
+
+.tool-result-box {
+  margin-top: 14px;
+  padding: 14px;
+  background: #f0fdf4;
+  border: 1.5px solid #166534;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+@media (max-width: 768px) {
+  .tools-strip {
+    grid-template-columns: 1fr;
+  }
+  .official-boards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tool-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}

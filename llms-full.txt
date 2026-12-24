@@ -1,0 +1,73 @@
+# Job Alert (job-alert.info)
+
+> Independent Indian government job notifications, admit cards, exam results, answer keys, syllabi, scholarship updates, and aspirant tools (Age Limit Calculator & Photo/Signature Size Guide). Not affiliated with any government agency; always verify final details on official `.gov.in` / `.nic.in` portals.
+
+## Core Categories
+- [Latest Government Jobs](https://www.job-alert.info/latestjob.html): Active Central & State recruitment notifications
+- [Admit Cards & Exam Cities](https://www.job-alert.info/admitcard.html): Hall tickets and exam schedules
+- [Exam Results & Merit Lists](https://www.job-alert.info/result.html): Scorecards, cutoffs, and selection lists
+- [Answer Keys](https://www.job-alert.info/answerkey.html): Provisional & final answer keys
+- [Exam Syllabus & Pattern](https://www.job-alert.info/syllabus.html): Subject-wise exam schemes
+- [UP Scholarship & Education](https://www.job-alert.info/up-scholarship.html): Pre/Post Matric & Dashmottar scholarship notices
+- [Admission Forms](https://www.job-alert.info/admission.html): Entrance exams & university admissions
+- [District & Outsourcing Jobs](https://www.job-alert.info/outsourcing.html): KGBV, ECCE Educator & district notices
+
+## Candidate Utilities
+- [Sarkari Job Age Limit Calculator](https://www.job-alert.info/age-calculator.html): Compute exact age in Years/Months/Days against cut-off dates
+- [Photo & Signature Size Checker](https://www.job-alert.info/photo-signature-guide.html): Browser-side KB and pixel dimension checker for SSC, UPSC, IBPS, UPSSSC
+- [Verified Portals & About](https://www.job-alert.info/about.html): Portal verification methodology & non-affiliation policy
+- [Contact & Official Channels](https://www.job-alert.info/contact.html): Corrections policy and channel handles
+
+## Official Board Domains Indexed
+- UPSC: https://upsc.gov.in/
+- SSC: https://ssc.gov.in/
+- Railway RRB: https://rrbapply.gov.in/
+- Banking IBPS: https://www.ibps.in/
+- UPSSSC: https://upsssc.gov.in/
+- UPPSC: https://uppsc.up.nic.in/
+- UP Police (UPPBPB): https://uppbpb.gov.in/
+- Bihar BPSC: https://bpsc.bihar.gov.in/
+- Delhi DSSSB: https://dsssb.delhi.gov.in/
+- NTA: https://www.nta.ac.in/
+
+## Recent Indexed Notices Sample
+- [Voter Id Epic Download 2026](https://www.job-alert.info/post/voter-id-epic-download-2026)
+- [Upsssc Upsssc Vidhan 09 Exam 2026](https://www.job-alert.info/post/upsssc-upsssc-vidhan-09-exam-2026)
+- [Upsssc Upsssc Pharmaceutical 01 2024](https://www.job-alert.info/post/upsssc-upsssc-pharmaceutical-01-2024)
+- [Upsssc Upsssc Moharir 07 2022](https://www.job-alert.info/post/upsssc-upsssc-moharir-07-2022)
+- [Upsssc Upsssc Lower 07 Exam 2026](https://www.job-alert.info/post/upsssc-upsssc-lower-07-exam-2026)
+- [Upsssc Upsssc Junior Analys 04 2024](https://www.job-alert.info/post/upsssc-upsssc-junior-analys-04-2024)
+- [Upsssc Upsssc Havaldar 11 Exam 2026](https://www.job-alert.info/post/upsssc-upsssc-havaldar-11-exam-2026)
+- [Upsssc Upsssc Fhw 11 Exam 2024](https://www.job-alert.info/post/upsssc-upsssc-fhw-11-exam-2024)
+- [Upsssc Upsssc Excise Constable 08 Exam2026](https://www.job-alert.info/post/upsssc-upsssc-excise-constable-08-exam2026)
+- [Upsssc Upsssc Cane 13 Exam 2026](https://www.job-alert.info/post/upsssc-upsssc-cane-13-exam-2026)
+- [Upsssc Revised Exam Calendar 2026](https://www.job-alert.info/post/upsssc-revised-exam-calendar-2026)
+- [Upsssc Exam Calendar 2027](https://www.job-alert.info/post/upsssc-exam-calendar-2027)
+- [Upsc Upsc Ias Ifs Pre 2026](https://www.job-alert.info/post/upsc-upsc-ias-ifs-pre-2026)
+- [Up Tablet E Kyc Portal 2026](https://www.job-alert.info/post/up-tablet-e-kyc-portal-2026)
+- [Uco Bank Apprentices Result 2026](https://www.job-alert.info/post/uco-bank-apprentices-result-2026)
+- [Ssc Ssc Selection Post 14Th 2026](https://www.job-alert.info/post/ssc-ssc-selection-post-14th-2026)
+- [Ssc Ssc One Time Registration Otr](https://www.job-alert.info/post/ssc-ssc-one-time-registration-otr)
+- [Ssc Ssc Gd 2025 Exam 2026](https://www.job-alert.info/post/ssc-ssc-gd-2025-exam-2026)
+- [Ssc Ssc Cpo Si 2025](https://www.job-alert.info/post/ssc-ssc-cpo-si-2025)
+- [Ssc Ssc Cgl 2026](https://www.job-alert.info/post/ssc-ssc-cgl-2026)
+- [Sbi Clerk 2025 Second Waiting List](https://www.job-alert.info/post/sbi-clerk-2025-second-waiting-list)
+- [Rpsc School Lecturer Special June26](https://www.job-alert.info/post/rpsc-school-lecturer-special-june26)
+- [Rpsc Rpsc School Lecturer Pgt 2025](https://www.job-alert.info/post/rpsc-rpsc-school-lecturer-pgt-2025)
+- [Rpsc Army Agniveer 2026](https://www.job-alert.info/post/rpsc-army-agniveer-2026)
+- [Railway Rrb Technician Cen 02 2026](https://www.job-alert.info/post/railway-rrb-technician-cen-02-2026)
+- [Railway Rrb Alp Cen 01 2026](https://www.job-alert.info/post/railway-rrb-alp-cen-01-2026)
+- [Railway Railway Rrb Ntpc Ug Level 07 2026](https://www.job-alert.info/post/railway-railway-rrb-ntpc-ug-level-07-2026)
+- [Railway Nta Ugc Net December2026](https://www.job-alert.info/post/railway-nta-ugc-net-december2026)
+- [Railway Nta Csir Ugc Net Dec2026](https://www.job-alert.info/post/railway-nta-csir-ugc-net-dec2026)
+- [Page Mprojgar](https://www.job-alert.info/post/page-mprojgar)
+- [Mppsc Exam Calendar 2027](https://www.job-alert.info/post/mppsc-exam-calendar-2027)
+- [Mp Mpesb Nursing Officer Tutor Mar26](https://www.job-alert.info/post/mp-mpesb-nursing-officer-tutor-mar26)
+- [Mp Mp Cpct 2026](https://www.job-alert.info/post/mp-mp-cpct-2026)
+- [Hssc Htet Dec 2024](https://www.job-alert.info/post/hssc-htet-dec-2024)
+- [Hssc Hssc Steno 03 2026](https://www.job-alert.info/post/hssc-hssc-steno-03-2026)
+- [Force Ssb Hc Ministerial Jul21](https://www.job-alert.info/post/force-ssb-hc-ministerial-jul21)
+- [Force Crpf Constable Tradesman Apr26](https://www.job-alert.info/post/force-crpf-constable-tradesman-apr26)
+- [Force Cisf Constable Tradesman Mar25](https://www.job-alert.info/post/force-cisf-constable-tradesman-mar25)
+- [Force Cisf Constable Fire Aug24](https://www.job-alert.info/post/force-cisf-constable-fire-aug24)
+- [Force Cisf Constable Driver Feb25](https://www.job-alert.info/post/force-cisf-constable-driver-feb25)
