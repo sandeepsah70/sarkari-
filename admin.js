@@ -1153,8 +1153,7 @@
       '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="https://www.job-alert.info/">Home</a></div>\n' +
       '    </article>\n  </main>\n' +
       '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="https://www.job-alert.info/">job-alert.info</a> | Independent Job &amp; Exam Updates Portal.</div></footer>\n' +
-      '  <script src="/nav-a11y.js?v=9" defer></script>\n' +
-      '  <script src="/exit-popup.js?v=9" defer></script>\n</body>\n</html>\n';
+      '  <script src="/nav-a11y.js?v=9" defer></script>\n</body>\n</html>\n';
   }
 
   async function ghGetSha(repo, branch, filePath, token) {
