@@ -1144,27 +1144,32 @@ a:focus {
   }
 
   .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .category-card.span-mobile-full {
     grid-column: 1 / -1;
   }
 
+  .category-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .category-card-header {
-    font-size: 18px;
-    padding: 8px 6px;
+    font-size: 16px;
+    padding: 8px 4px;
   }
 
   .sarkari-quick-list {
-    margin: 0 8px 10px 22px;
+    margin: 0 6px 8px 18px;
   }
 
   .sarkari-quick-list li {
-    font-size: 15px;
-    line-height: 1.45;
-    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.38;
+    margin-bottom: 10px;
   }
 
   .sarkari-quick-list li a {
@@ -1219,15 +1224,21 @@ a:focus {
   }
 }
 
+/* 2-column category grid preserved down to small phones */
 @media (max-width: 600px) {
   .category-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
   }
 }
 
 @media (max-width: 480px) {
   .category-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sarkari-quick-list li {
+    font-size: 13.5px;
   }
 }
 
