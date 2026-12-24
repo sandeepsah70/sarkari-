@@ -71,9 +71,12 @@
     }
 
     // Progressive WebMCP registration when supported by browser agents
-    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    var mc = (typeof document !== "undefined" && document.modelContext)
+      ? document.modelContext
+      : (typeof navigator !== "undefined" ? navigator.modelContext : null);
+    if (mc && typeof mc.registerTool === "function") {
       try {
-        navigator.modelContext.registerTool({
+        mc.registerTool({
           name: "search_job_alerts",
           description: "Filter government job notifications, admit cards, and exam results listed on the current job-alert.info page.",
           inputSchema: {

@@ -1,9 +1,11 @@
 # Job Alert (job-alert.info)
 
-> Independent Indian government job notifications, admit cards, exam results, answer keys, syllabi, scholarship updates, and aspirant tools (Age Limit Calculator & Photo/Signature Size Guide). Not affiliated with any government agency; always verify final details on official `.gov.in` / `.nic.in` portals.
+> Independent Indian government job notifications, admit cards, exam results, answer keys, syllabi, scholarship updates, qualification & state hubs, and aspirant tools (Age Limit Calculator & Photo/Signature Size Guide). Not affiliated with any government agency; always verify final details on official `.gov.in` / `.nic.in` portals.
 
-## Core Categories
+## Core Categories & Topic Hubs
 - [Latest Government Jobs](https://www.job-alert.info/latestjob.html): Active Central & State recruitment notifications
+- [Qualification-Wise Job Alert (10th / 12th / Graduate)](https://www.job-alert.info/qualification-jobs.html): Jobs grouped by 10th pass, 12th pass, ITI/Diploma & Graduate levels
+- [State-Wise Govt Job Alert Hub](https://www.job-alert.info/state-govt-jobs.html): UP, Bihar, Delhi, Haryana, Rajasthan, Uttarakhand & MP portals
 - [Admit Cards & Exam Cities](https://www.job-alert.info/admitcard.html): Hall tickets and exam schedules
 - [Exam Results & Merit Lists](https://www.job-alert.info/result.html): Scorecards, cutoffs, and selection lists
 - [Answer Keys](https://www.job-alert.info/answerkey.html): Provisional & final answer keys
@@ -22,12 +24,12 @@
 - UPSC: https://upsc.gov.in/
 - SSC: https://ssc.gov.in/
 - Railway RRB: https://rrbapply.gov.in/
-- Banking IBPS: https://www.ibps.in/
+- IBPS: https://www.ibps.in/
 - UPSSSC: https://upsssc.gov.in/
 - UPPSC: https://uppsc.up.nic.in/
-- UP Police (UPPBPB): https://uppbpb.gov.in/
-- Bihar BPSC: https://bpsc.bihar.gov.in/
-- Delhi DSSSB: https://dsssb.delhi.gov.in/
+- UP Police: https://uppbpb.gov.in/
+- BPSC: https://bpsc.bihar.gov.in/
+- DSSSB: https://dsssb.delhi.gov.in/
 - NTA: https://www.nta.ac.in/
 
 ## Recent Indexed Notices Sample

@@ -5,4 +5,65 @@ Disallow: /api.php
 Disallow: /data/
 Disallow: /admin.html
 
+User-agent: OAI-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: Perplexity-User
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: Google-Agent
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+User-agent: DuckAssistBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin.html
+
+# AI model training crawlers restricted while keeping AI search answers open
+User-agent: GPTBot
+Content-Signal: search=no, ai-input=no, ai-train=no
+Disallow: /
+
+User-agent: ClaudeBot
+Content-Signal: search=no, ai-input=no, ai-train=no
+Disallow: /
+
+User-agent: Google-Extended
+Content-Signal: search=no, ai-input=no, ai-train=no
+Disallow: /
+
+User-agent: CCBot
+Content-Signal: search=no, ai-input=no, ai-train=no
+Disallow: /
+
+User-agent: Applebot-Extended
+Content-Signal: search=no, ai-input=no, ai-train=no
+Disallow: /
+
 Sitemap: https://www.job-alert.info/sitemap.xml
