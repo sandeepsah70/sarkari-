@@ -1,6 +1,8 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api.php
 Disallow: /data/
+Disallow: /admin.html
 
 Sitemap: https://www.job-alert.info/sitemap.xml

@@ -1065,17 +1065,22 @@
         '</ul></td></tr></tbody></table>';
     }
 
-    var schemaDesc = (item.shortInfo && item.shortInfo.trim())
-      ? item.shortInfo.trim()
-      : ((item.title || "Job Post") + " - Complete details, important dates, application fee, age limit, and official links on job-alert.info.");
+    var rawTitle = String(item.title || "Job Post").trim();
+    var cleanTitle = rawTitle.length <= 58 ? rawTitle : (rawTitle.slice(0, 55).trim() + "...");
+    var metaDescText = (item.shortInfo && item.shortInfo.trim())
+      ? item.shortInfo.trim().slice(0, 158)
+      : ("Check " + rawTitle + " dates, application fee, age limit, eligibility, and official portal details.");
+    var metaDescEsc = escapeHtmlText(metaDescText);
+    var nowIso = new Date().toISOString();
+    var schemaDesc = metaDescText;
     var breadcrumbItems = [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.job-alert.info/" }
     ];
     if (catPage !== "https://www.job-alert.info/") {
       breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": catLabel, "item": catPage });
-      breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": (item.title || "Job Post"), "item": postFullUrl });
+      breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": rawTitle, "item": postFullUrl });
     } else {
-      breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": (item.title || "Job Post"), "item": postFullUrl });
+      breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": rawTitle, "item": postFullUrl });
     }
     var schemaObj = {
       "@context": "https://schema.org",
@@ -1083,18 +1088,22 @@
         {
           "@type": "Article",
           "@id": postFullUrl + "#article",
-          "headline": item.title || "Job Post",
+          "headline": rawTitle,
           "description": schemaDesc,
           "url": postFullUrl,
+          "image": "https://www.job-alert.info/assets/og-default.png",
+          "datePublished": item.datePublished || nowIso,
+          "dateModified": item.dateModified || nowIso,
           "mainEntityOfPage": { "@type": "WebPage", "@id": postFullUrl },
           "articleSection": catLabel,
           "inLanguage": "en-US",
-          "author": { "@type": "Organization", "name": "JOB ALERT", "url": "https://www.job-alert.info/" },
+          "author": { "@id": "https://www.job-alert.info/#organization" },
           "publisher": {
             "@type": "Organization",
+            "@id": "https://www.job-alert.info/#organization",
             "name": "JOB ALERT",
             "url": "https://www.job-alert.info/",
-            "logo": { "@type": "ImageObject", "url": "https://www.job-alert.info/favicon.svg" }
+            "logo": { "@type": "ImageObject", "url": "https://www.job-alert.info/assets/logo-512.png" }
           }
         },
         {
@@ -1108,32 +1117,44 @@
 
     return '<!DOCTYPE html>\n<html lang="en-US">\n<head>\n' +
       '  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-      '  <title>' + titleEsc + ' | job-alert.info</title>\n' +
+      '  <title>' + escapeHtmlText(cleanTitle) + '</title>\n' +
+      '  <meta name="description" content="' + metaDescEsc + '">\n' +
       '  <link rel="canonical" href="' + escapeHtmlText(postFullUrl) + '">\n' +
+      '  <meta property="og:type" content="article">\n' +
+      '  <meta property="og:site_name" content="Job Alert">\n' +
+      '  <meta property="og:title" content="' + titleEsc + '">\n' +
+      '  <meta property="og:description" content="' + metaDescEsc + '">\n' +
+      '  <meta property="og:url" content="' + escapeHtmlText(postFullUrl) + '">\n' +
+      '  <meta property="og:image" content="https://www.job-alert.info/assets/og-default.png">\n' +
+      '  <meta name="twitter:card" content="summary_large_image">\n' +
+      '  <meta name="twitter:title" content="' + titleEsc + '">\n' +
+      '  <meta name="twitter:description" content="' + metaDescEsc + '">\n' +
+      '  <meta name="twitter:image" content="https://www.job-alert.info/assets/og-default.png">\n' +
       schemaScriptTag +
+      '  <link rel="icon" type="image/png" href="/assets/logo-512.png">\n' +
       '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
-      '  <link rel="stylesheet" href="/style.css">' + customStyleTag + '\n</head>\n<body>\n' +
+      '  <link rel="stylesheet" href="/style.css?v=9">' + customStyleTag + '\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
       '  <header class="site-header" id="masthead"><div class="inside-header"><div class="site-branding">' +
       '<p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
       '</div></div></header>\n' +
-      '  <nav class="main-navigation" id="site-navigation"><input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">' +
-      '<label for="nav-toggle" class="menu-toggle-label">Menu</label><div class="inside-navigation"><div class="main-nav"><ul>' +
+      '  <nav class="main-navigation" id="site-navigation" aria-label="Primary Navigation"><button type="button" class="menu-toggle-label menu-toggle-btn" aria-expanded="false" aria-controls="main-nav-list">Menu</button><div class="inside-navigation"><div class="main-nav"><ul id="main-nav-list">' +
       '<li><a href="https://www.job-alert.info/">Home</a></li><li><a href="https://www.job-alert.info/latestjob.html">Latest job</a></li><li><a href="https://www.job-alert.info/admitcard.html">Admit Card</a></li>' +
       '<li><a href="https://www.job-alert.info/result.html">Results</a></li><li><a href="https://www.job-alert.info/admission.html">Admission</a></li><li><a href="https://www.job-alert.info/up-scholarship.html">UP Scholarship</a></li>' +
-      '<li><a href="https://www.job-alert.info/syllabus.html">Syllabus</a></li><li class="has-children"><a href="https://www.job-alert.info/about.html">More <span class="dropdown-arrow">&#9660;</span></a>' +
+      '<li><a href="https://www.job-alert.info/syllabus.html">Syllabus</a></li><li class="has-children"><a href="#more" aria-expanded="false">More <span class="dropdown-arrow" aria-hidden="true">&#9660;</span></a>' +
       '<ul class="sub-menu"><li><a href="https://www.job-alert.info/about.html">About Us</a></li><li><a href="https://www.job-alert.info/terms.html">Terms And Conditions</a></li>' +
-      '<li><a href="https://www.job-alert.info/admin.html">Admin Panel</a></li><li><a href="https://www.job-alert.info/contact.html">Contact Us</a></li></ul></li></ul></div></div></nav>\n' +
+      '<li><a href="https://www.job-alert.info/contact.html">Contact Us</a></li></ul></li></ul></div></div></nav>\n' +
       '  <main class="site-content" id="content">\n' +
       '    <div class="breadcrumb"><a href="https://www.job-alert.info/">Home</a> &raquo; <a href="' + catPage + '">' + catEsc + '</a> &raquo; ' + titleEsc + '</div>\n' +
       '    <article class="post-detail-box">\n' +
       '      <h1 class="post-detail-title">' + titleEsc + '</h1>\n' +
-      '      <p class="post-meta-row">Post Category: ' + catEsc + ' | Official Portal: job-alert.info</p>\n' +
+      '      <p class="post-meta-row">Post Category: ' + catEsc + ' | Source Portal: job-alert.info</p>\n' +
       '      ' + bodyInner + '\n' +
       '      <div class="card-footer-btn"><a class="view-more-btn" href="' + catPage + '">&larr; Back to ' + catEsc + '</a><a class="view-more-btn" href="https://www.job-alert.info/">Home</a></div>\n' +
       '    </article>\n  </main>\n' +
-      '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="https://www.job-alert.info/">job-alert.info</a> | Official Website of Job Alert.</div></footer>\n' +
-      '  <script src="/exit-popup.js?v=5"></script>\n</body>\n</html>\n';
+      '  <footer class="site-footer-dark"><div class="footer-bottom">&copy; 2026 <a href="https://www.job-alert.info/">job-alert.info</a> | Independent Job &amp; Exam Updates Portal.</div></footer>\n' +
+      '  <script src="/nav-a11y.js?v=9" defer></script>\n' +
+      '  <script src="/exit-popup.js?v=9" defer></script>\n</body>\n</html>\n';
   }
 
   async function ghGetSha(repo, branch, filePath, token) {
