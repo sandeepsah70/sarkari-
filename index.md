@@ -5,6 +5,7 @@ Canonical URL: https://www.job-alert.info/
 **job-alert.info** is an independent Indian government recruitment and competitive exam updates portal organizing Central and State job alerts, online forms, admit cards, exam results, answer keys, syllabi, and free applicant utilities.
 
 ## Core Recruitment Sections
+- [Job Alert Calendar 2026-2027](https://www.job-alert.info/job-alert-calendar-2026.html)
 - [Latest Government Jobs](https://www.job-alert.info/latestjob.html)
 - [Admit Cards & Exam City Slips](https://www.job-alert.info/admitcard.html)
 - [Exam Results & Merit Lists](https://www.job-alert.info/result.html)
