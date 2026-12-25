@@ -1,8 +1,8 @@
-# Job Alert 2027: Latest Sarkari Jobs, Admit Cards & Results
+# Job Alert 2026-27: Latest Govt Jobs, Results & Admit Card
 
 Canonical URL: https://www.job-alert.info/
 
-**job-alert.info** is an independent Indian government recruitment and competitive exam updates portal organizing Central and State job alerts, online forms, admit cards, exam results, answer keys, syllabi, and free applicant utilities.
+**job-alert.info** is an independent Indian government recruitment and competitive exam updates portal organizing Central and State govt jobs, Sarkari Naukri online forms, 10th pass and 12th pass vacancies, hall tickets, admit cards, exam results, answer keys, syllabi, and free applicant utilities.
 
 ## Core Recruitment Sections
 - [Job Alert Calendar 2027](https://www.job-alert.info/job-alert-calendar-2026.html)
@@ -17,7 +17,7 @@ Canonical URL: https://www.job-alert.info/
 - [Admission Forms](https://www.job-alert.info/admission.html)
 
 ## Candidate Utility Tools
-- [Govt Job Age Limit Calculator 2027-2027](https://www.job-alert.info/age-calculator.html)
+- [Govt Job Age Limit Calculator 2027](https://www.job-alert.info/age-calculator.html)
 - [Photo & Signature Size Checker 2027](https://www.job-alert.info/photo-signature-guide.html)
 
 ## Verified Official Authorities
