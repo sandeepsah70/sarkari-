@@ -67,3 +67,4 @@ Content-Signal: search=no, ai-input=no, ai-train=no
 Disallow: /
 
 Sitemap: https://www.job-alert.info/sitemap.xml
+Sitemap: https://www.job-alert.info/google-news-sitemap.xml

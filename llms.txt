@@ -17,5 +17,8 @@
 ## Candidate Utilities
 - [Sarkari Job Age Limit Calculator](https://www.job-alert.info/age-calculator.html): Compute exact age in Years/Months/Days against cut-off dates
 - [Photo & Signature Size Checker](https://www.job-alert.info/photo-signature-guide.html): Browser-side KB and pixel dimension checker for SSC, UPSC, IBPS, UPSSSC
+- [Free Govt Job Mock Tests & PYQ](https://www.job-alert.info/mock-test.html): Zero-login interactive quizzes for SSC, Railway RRB, UP Police, UPSSSC & Math
 - [Verified Portals & About](https://www.job-alert.info/about.html): Portal verification methodology & non-affiliation policy
+- [Privacy Policy](https://www.job-alert.info/privacy-policy.html): Zero registration & client-side tool privacy disclosure
+- [Disclaimer & Editorial Policy](https://www.job-alert.info/disclaimer.html): Non-government portal declaration & source verification rules
 - [Contact & Official Channels](https://www.job-alert.info/contact.html): Corrections policy and channel handles

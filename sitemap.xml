@@ -888,4 +888,22 @@
     <loc>https://www.job-alert.info/post/voter-id-epic-download-2026</loc>
     <lastmod>2026-12-15T12:00:00+00:00</lastmod>
   </url>
+  <url>
+    <loc>https://www.job-alert.info/privacy-policy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.job-alert.info/disclaimer.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.job-alert.info/mock-test.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
