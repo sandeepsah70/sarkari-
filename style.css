@@ -606,6 +606,7 @@ a:focus {
   text-align: left;
 }
 
+.info-block h3,
 .faq-item h3 {
   color: var(--heading-blue);
   font-size: 17.5px;
