@@ -1133,7 +1133,13 @@
       schemaScriptTag +
       '  <link rel="icon" type="image/png" href="/assets/logo-512.png">\n' +
       '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n' +
-      '  <link rel="stylesheet" href="/style.css?v=11">' + customStyleTag + '\n</head>\n<body>\n' +
+      '  <link rel="stylesheet" href="/style.css?v=11">' + customStyleTag + '\n' +
+      '  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TKJ8ZKQ4"></script>\n' +
+      '  <script>\n' +
+      '    window.dataLayer = window.dataLayer || [];\n' +
+      '    function gtag(){dataLayer.push(arguments);}\n' +
+      '    gtag(\'js\', new Date());\n' +
+      '  </script>\n</head>\n<body>\n' +
       '  <a class="skip-link" href="#content">Skip to content</a>\n' +
       '  <header class="site-header" id="masthead"><div class="inside-header"><div class="site-branding">' +
       '<p class="main-title"><a href="https://www.job-alert.info/" rel="home">JOB ALERT</a></p><p class="site-description">job-alert.info</p>' +
