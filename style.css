@@ -775,6 +775,51 @@ a:focus {
   color: #ffffff;
 }
 
+.post-feature-banner {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin: 12px 0 16px;
+  border: 1px solid #d7dfeb;
+}
+
+.author-eeat-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f5f8fd;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 16px 0;
+}
+
+.author-eeat-box img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.related-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 10px 0 14px;
+  padding-left: 18px;
+}
+
+@media (max-width: 680px) {
+  .related-links-grid {
+    grid-template-columns: 1fr;
+  }
+  .author-eeat-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .notice-box {
   background-color: #fff8eb;
   border: 1.5px solid #d97706;
