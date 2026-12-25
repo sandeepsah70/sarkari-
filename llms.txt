@@ -5,7 +5,10 @@
 ## Core Categories & Topic Hubs
 - [Latest Government Jobs](https://www.job-alert.info/latestjob.html): Active Central & State recruitment notifications
 - [Qualification-Wise Job Alert (10th / 12th / Graduate)](https://www.job-alert.info/qualification-jobs.html): Jobs grouped by 10th pass, 12th pass, ITI/Diploma & Graduate levels
-- [State-Wise Govt Job Alert Hub](https://www.job-alert.info/state-govt-jobs.html): UP, Bihar, Delhi, Haryana, Rajasthan, Uttarakhand & MP portals
+- [State-Wise Govt Job Alert Hub](https://www.job-alert.info/state-govt-jobs.html): All-India state commissions hub
+- [UP Job Alert 2027](https://www.job-alert.info/up-job-alert.html): Dedicated Uttar Pradesh recruitment hub (UPSSSC, UPPSC, UP Police)
+- [Bihar Job Alert 2027](https://www.job-alert.info/bihar-job-alert.html): Dedicated Bihar recruitment hub (BPSC, CSBC, BSSC, BSEB)
+- [Delhi Job Alert 2027](https://www.job-alert.info/delhi-job-alert.html): Dedicated Delhi NCT recruitment hub (DSSSB, DSHM, CSIR)
 - [Admit Cards & Exam Cities](https://www.job-alert.info/admitcard.html): Hall tickets and exam schedules
 - [Exam Results & Merit Lists](https://www.job-alert.info/result.html): Scorecards, cutoffs, and selection lists
 - [Answer Keys](https://www.job-alert.info/answerkey.html): Provisional & final answer keys
